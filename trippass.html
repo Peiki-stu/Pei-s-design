@@ -2042,6 +2042,224 @@ svg text { stroke: none; paint-order: fill; }
       color: #2B2E29 !important;
     }
 
+    /* 極簡條列清單（手機掃讀優化） */
+    .schedule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .schedule-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #3E433B;
+      text-align: left;
+    }
+    .schedule-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #C4683F;
+    }
+    .schedule-list li strong {
+      font-weight: 600;
+      color: #1F2922;
+    }
+    .schedule-list li.note-highlight {
+      color: #9E4A2A;
+      font-weight: 600;
+    }
+    .schedule-list li.note-highlight::before {
+      background: #9E4A2A;
+    }
+
+    /* 可點擊展開的詳細資訊收合區塊 */
+    .schedule-card.expandable-card {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .schedule-card.expandable-card:hover {
+      border-color: rgba(158, 74, 42, 0.35);
+    }
+    .schedule-card.expandable-card.is-open {
+      border-color: rgba(158, 74, 42, 0.42);
+      box-shadow: 0 4px 14px rgba(158, 74, 42, 0.06);
+    }
+    .item-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .item-title-row .item-title {
+      margin: 0 !important;
+    }
+    .expand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #9E4A2A;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 9999px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .expand-pill .expand-chevron {
+      display: inline-block;
+      font-size: 0.68rem;
+      transition: transform 0.22s ease;
+    }
+    .schedule-card.is-open .expand-pill {
+      background: #9E4A2A;
+      color: #FFFFFF;
+      border-color: #9E4A2A;
+    }
+    .schedule-card.is-open .expand-pill .expand-chevron {
+      transform: rotate(180deg);
+    }
+    .slot-detail {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 12px;
+      user-select: text;
+      cursor: default;
+    }
+    .schedule-card.is-open .slot-detail {
+      display: block;
+      animation: detailFadeIn 0.2s ease;
+    }
+    @keyframes detailFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slot-detail .item-desc {
+      font-size: 0.85rem !important;
+      line-height: 1.62 !important;
+      color: #4A4E46 !important;
+    }
+    .slot-detail .item-desc + .item-desc {
+      margin-top: 7px !important;
+    }
+    .slot-detail .nearby-note {
+      margin-top: 8px !important;
+      padding-top: 7px !important;
+    }
+
+    /* 美食清單標籤與卡片 */
+    .food-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9E4A2A;
+      letter-spacing: 0.04em;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .food-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1F2922;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .food-item:hover {
+      border-color: #B84A1A;
+      background: #F5ECE2;
+    }
+    .food-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1F2922;
+      display: block;
+      line-height: 1.3;
+    }
+    .food-tag {
+      font-size: 0.74rem;
+      color: #7A7268;
+      display: block;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .food-map-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9E4A2A;
+      background: #FFFFFF;
+      border: 1px solid #E6DDD2;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 地圖內部分段切換（路線導航 / 公車動態 / 備案路線） */
+    .map-subnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: #F3ECE2;
+      border-radius: 12px;
+      border: 1px solid #E6DDD2;
+    }
+    .map-subtab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #666B62;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .map-subtab-btn.active {
+      background: #FFFFFF;
+      color: #9E4A2A;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(43, 46, 41, 0.08);
+    }
+    .map-subpane {
+      display: none;
+    }
+    .map-subpane.active {
+      display: block;
+    }
+
     /* L5: 附近溫泉附註（0.78rem 約 12.5px / 字重 400 / 低調暖灰 #8B8278 / 上方 10px 間距與淡線 8px padding） */
     .nearby-note {
       font-size: 0.78rem !important;
@@ -2078,19 +2296,19 @@ svg text { stroke: none; paint-order: fill; }
         padding: 3px 6px;
       }
 
-      /* 釋放文字寬度：頁面外層左右留白 14px */
+      /* 釋放文字寬度：頁面外層左右留白 12px，避免雙層內距壓縮文字 */
       main {
-        padding-left: 14px !important;
-        padding-right: 14px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
       }
       .editorial-schedule {
-        padding: 0 14px;
+        padding: 0;
       }
 
       /* 標題區收緊 */
       .trip-header {
-        padding: 16px 14px 0 14px;
-        margin-bottom: 18px;
+        padding: 12px 4px 0 4px;
+        margin-bottom: 14px;
       }
       .trip-header-inner {
         gap: 12px;
@@ -2639,6 +2857,224 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       color: #2B2E29 !important;
     }
 
+    /* 極簡條列清單（手機掃讀優化） */
+    .schedule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .schedule-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #3E433B;
+      text-align: left;
+    }
+    .schedule-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #C4683F;
+    }
+    .schedule-list li strong {
+      font-weight: 600;
+      color: #1F2922;
+    }
+    .schedule-list li.note-highlight {
+      color: #9E4A2A;
+      font-weight: 600;
+    }
+    .schedule-list li.note-highlight::before {
+      background: #9E4A2A;
+    }
+
+    /* 可點擊展開的詳細資訊收合區塊 */
+    .schedule-card.expandable-card {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .schedule-card.expandable-card:hover {
+      border-color: rgba(158, 74, 42, 0.35);
+    }
+    .schedule-card.expandable-card.is-open {
+      border-color: rgba(158, 74, 42, 0.42);
+      box-shadow: 0 4px 14px rgba(158, 74, 42, 0.06);
+    }
+    .item-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .item-title-row .item-title {
+      margin: 0 !important;
+    }
+    .expand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #9E4A2A;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 9999px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .expand-pill .expand-chevron {
+      display: inline-block;
+      font-size: 0.68rem;
+      transition: transform 0.22s ease;
+    }
+    .schedule-card.is-open .expand-pill {
+      background: #9E4A2A;
+      color: #FFFFFF;
+      border-color: #9E4A2A;
+    }
+    .schedule-card.is-open .expand-pill .expand-chevron {
+      transform: rotate(180deg);
+    }
+    .slot-detail {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 12px;
+      user-select: text;
+      cursor: default;
+    }
+    .schedule-card.is-open .slot-detail {
+      display: block;
+      animation: detailFadeIn 0.2s ease;
+    }
+    @keyframes detailFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slot-detail .item-desc {
+      font-size: 0.85rem !important;
+      line-height: 1.62 !important;
+      color: #4A4E46 !important;
+    }
+    .slot-detail .item-desc + .item-desc {
+      margin-top: 7px !important;
+    }
+    .slot-detail .nearby-note {
+      margin-top: 8px !important;
+      padding-top: 7px !important;
+    }
+
+    /* 美食清單標籤與卡片 */
+    .food-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9E4A2A;
+      letter-spacing: 0.04em;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .food-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1F2922;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .food-item:hover {
+      border-color: #B84A1A;
+      background: #F5ECE2;
+    }
+    .food-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1F2922;
+      display: block;
+      line-height: 1.3;
+    }
+    .food-tag {
+      font-size: 0.74rem;
+      color: #7A7268;
+      display: block;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .food-map-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9E4A2A;
+      background: #FFFFFF;
+      border: 1px solid #E6DDD2;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 地圖內部分段切換（路線導航 / 公車動態 / 備案路線） */
+    .map-subnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: #F3ECE2;
+      border-radius: 12px;
+      border: 1px solid #E6DDD2;
+    }
+    .map-subtab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #666B62;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .map-subtab-btn.active {
+      background: #FFFFFF;
+      color: #9E4A2A;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(43, 46, 41, 0.08);
+    }
+    .map-subpane {
+      display: none;
+    }
+    .map-subpane.active {
+      display: block;
+    }
+
     /* L5: 附近溫泉附註（0.78rem 約 12.5px / 字重 400 / 低調暖灰 #8B8278 / 上方 10px 間距與淡線 8px padding） */
     .nearby-note {
       font-size: 0.78rem !important;
@@ -2675,19 +3111,19 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         padding: 3px 6px;
       }
 
-      /* 釋放文字寬度：頁面外層左右留白 14px */
+      /* 釋放文字寬度：頁面外層左右留白 12px，避免雙層內距壓縮文字 */
       main {
-        padding-left: 14px !important;
-        padding-right: 14px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
       }
       .editorial-schedule {
-        padding: 0 14px;
+        padding: 0;
       }
 
       /* 標題區收緊 */
       .trip-header {
-        padding: 16px 14px 0 14px;
-        margin-bottom: 18px;
+        padding: 12px 4px 0 4px;
+        margin-bottom: 14px;
       }
       .trip-header-inner {
         gap: 12px;
@@ -4039,6 +4475,224 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       color: #2B2E29 !important;
     }
 
+    /* 極簡條列清單（手機掃讀優化） */
+    .schedule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .schedule-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #3E433B;
+      text-align: left;
+    }
+    .schedule-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #C4683F;
+    }
+    .schedule-list li strong {
+      font-weight: 600;
+      color: #1F2922;
+    }
+    .schedule-list li.note-highlight {
+      color: #9E4A2A;
+      font-weight: 600;
+    }
+    .schedule-list li.note-highlight::before {
+      background: #9E4A2A;
+    }
+
+    /* 可點擊展開的詳細資訊收合區塊 */
+    .schedule-card.expandable-card {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .schedule-card.expandable-card:hover {
+      border-color: rgba(158, 74, 42, 0.35);
+    }
+    .schedule-card.expandable-card.is-open {
+      border-color: rgba(158, 74, 42, 0.42);
+      box-shadow: 0 4px 14px rgba(158, 74, 42, 0.06);
+    }
+    .item-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .item-title-row .item-title {
+      margin: 0 !important;
+    }
+    .expand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #9E4A2A;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 9999px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .expand-pill .expand-chevron {
+      display: inline-block;
+      font-size: 0.68rem;
+      transition: transform 0.22s ease;
+    }
+    .schedule-card.is-open .expand-pill {
+      background: #9E4A2A;
+      color: #FFFFFF;
+      border-color: #9E4A2A;
+    }
+    .schedule-card.is-open .expand-pill .expand-chevron {
+      transform: rotate(180deg);
+    }
+    .slot-detail {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 12px;
+      user-select: text;
+      cursor: default;
+    }
+    .schedule-card.is-open .slot-detail {
+      display: block;
+      animation: detailFadeIn 0.2s ease;
+    }
+    @keyframes detailFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slot-detail .item-desc {
+      font-size: 0.85rem !important;
+      line-height: 1.62 !important;
+      color: #4A4E46 !important;
+    }
+    .slot-detail .item-desc + .item-desc {
+      margin-top: 7px !important;
+    }
+    .slot-detail .nearby-note {
+      margin-top: 8px !important;
+      padding-top: 7px !important;
+    }
+
+    /* 美食清單標籤與卡片 */
+    .food-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9E4A2A;
+      letter-spacing: 0.04em;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .food-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #FAF6F0;
+      border: 1px solid #E6DDD2;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1F2922;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .food-item:hover {
+      border-color: #B84A1A;
+      background: #F5ECE2;
+    }
+    .food-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1F2922;
+      display: block;
+      line-height: 1.3;
+    }
+    .food-tag {
+      font-size: 0.74rem;
+      color: #7A7268;
+      display: block;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .food-map-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9E4A2A;
+      background: #FFFFFF;
+      border: 1px solid #E6DDD2;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 地圖內部分段切換（路線導航 / 公車動態 / 備案路線） */
+    .map-subnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background: #F3ECE2;
+      border-radius: 12px;
+      border: 1px solid #E6DDD2;
+    }
+    .map-subtab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #666B62;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .map-subtab-btn.active {
+      background: #FFFFFF;
+      color: #9E4A2A;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(43, 46, 41, 0.08);
+    }
+    .map-subpane {
+      display: none;
+    }
+    .map-subpane.active {
+      display: block;
+    }
+
     /* L5: 附近溫泉附註（0.78rem 約 12.5px / 字重 400 / 低調暖灰 #8B8278 / 上方 10px 間距與淡線 8px padding） */
     .nearby-note {
       font-size: 0.78rem !important;
@@ -4075,19 +4729,19 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         padding: 3px 6px;
       }
 
-      /* 釋放文字寬度：頁面外層左右留白 14px */
+      /* 釋放文字寬度：頁面外層左右留白 12px，避免雙層內距壓縮文字 */
       main {
-        padding-left: 14px !important;
-        padding-right: 14px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
       }
       .editorial-schedule {
-        padding: 0 14px;
+        padding: 0;
       }
 
       /* 標題區收緊 */
       .trip-header {
-        padding: 16px 14px 0 14px;
-        margin-bottom: 18px;
+        padding: 12px 4px 0 4px;
+        margin-bottom: 14px;
       }
       .trip-header-inner {
         gap: 12px;
@@ -4183,7 +4837,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
     <!-- ================= STICKY HEADER (上下雙列極簡導覽結構) ================= -->
   <header class="sticky top-0 z-40 w-full bg-[#FAF9F5]/96 backdrop-blur-md border-b border-[rgba(43,46,41,0.1)] shadow-2xs transition-all duration-200 no-print" aria-label="全站導覽">
     
-    <!-- 第一列（頂部主列）：左側山海行旅，右側總行程、旅費、備案、地圖與小工具按鈕 -->
+    <!-- 第一列（頂部主列）：左側山海行旅，右側總行程、美食、旅費、地圖與小工具按鈕 -->
     <div class="nav-row-main max-w-4xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2 border-b border-[rgba(43,46,41,0.06)]">
       <!-- Brand Title -->
       <span class="nav-brand font-bold text-ink tracking-tight flex-shrink-0 text-sm sm:text-base">
@@ -4200,11 +4854,11 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         <button type="button" class="tab-nav-btn active" data-tab="all" onclick="switchTab('all')">
           總行程
         </button>
+        <button type="button" class="tab-nav-btn" data-tab="food" onclick="switchTab('food')">
+          美食
+        </button>
         <button type="button" class="tab-nav-btn" data-tab="cost" onclick="switchTab('cost')">
           旅費
-        </button>
-        <button type="button" class="tab-nav-btn" data-tab="backups" onclick="switchTab('backups')">
-          備案
         </button>
         <button type="button" class="tab-nav-btn" data-tab="map" onclick="switchTab('map')">
           地圖
@@ -4216,10 +4870,10 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
           <i data-lucide="type" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">大字</span>
         </button>
-        <button id="print-btn" class="quick-action-btn" title="友善列印總行程與重要指引">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-          <span class="hidden md:inline">列印</span>
-        </button>
+        <a id="weather-btn" href="https://www.cwa.gov.tw/V8/C/W/County/index.html" target="_blank" rel="noopener noreferrer" class="quick-action-btn" title="查看當日天氣預報（中央氣象署）" style="text-decoration: none;">
+          <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">天氣</span>
+        </a>
       </div>
     </div>
 
@@ -4261,69 +4915,86 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         </div>
       </header>
 
-      <!-- Editorial Schedule (雜誌刊物風時刻表) -->
+      <!-- Editorial Schedule (雜誌刊物風極簡時刻表・點擊各時段可展開詳細版) -->
       <section class="editorial-schedule">
           <!-- DAY 1 -->
           <div class="day-block">
             <div class="day-header">
               <div class="day-header-top">
                 <span class="day-label">DAY 1</span>
-                <h3 class="day-title">12/9（三）瑞芳・金瓜石・九份（宿瑞芳井上天花）</h3>
+                <h3 class="day-title">12/9（三）瑞芳・金瓜石・九份</h3>
               </div>
-              <p class="day-meta">住宿：瑞芳「井上天花」 ｜ 票券：啟用台鐵 3 日周遊券</p>
+              <p class="day-meta">宿：瑞芳 井上天花 ｜ 票券：台鐵 3 日周遊券（點各時段看詳細）</p>
             </div>
 
-            <!-- Day 1 Slot 1: 08:52 -->
-            <article class="schedule-card">
+            <!-- Day 1 Slot 1 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">08:52</div>
+                <div class="time-col">06:08 – 11:38</div>
                 <div class="content-col">
-                  <h4 class="item-title">高雄新左營出發至台北車站與瑞芳車站</h4>
-                  <p class="item-desc"><strong>建議班次：</strong>首選 178 次普悠瑪（08:52 新左營發車、13:45 抵台北），或 116 次新自強（09:31 發車、14:00 抵台北）。在台北站轉乘宜蘭線區間車，約 45 分鐘抵達瑞芳車站。</p>
-                  <p class="item-desc"><strong>井上天花步行動線（約 3~5 分）：</strong>出瑞芳站西出口大廳後往左走，沿途經屈臣氏 ➔ 7-11 ➔ 瑞芳分局 ➔ 過大路口至「埔頭車站」站牌，右轉過藍色「瑞峰橋」，過橋即見二號抽水站與 OK 便利商店，民宿就在附近（若拖大行李或遇雨天約 8~10 分鐘，抵達後請聯絡民宿；亦可在車站左巷租借 YouBike 沿鐵軌經涵洞過橋歸還，2~3 分鐘內免費；搭公車則於「埔頭車站」下車過橋即達）。</p>
-                  <p class="item-desc"><strong>接待大廳與行李策略：</strong>平日接待時間為 10:00～15:00（專人服務），提早抵達可在營業時間內先免費寄放行李；若房間已整理好可直接提早辦理入住！正式入住時間為 15:00～19:00，全天無門禁，建議抵達時先至民宿辦妥入住程序，時間更自由充裕。</p>
-                  <p class="item-desc"><strong>訂金與尾款結算提醒：</strong>原價 $2,800，折抵 $2,300 後實付 $500。訂金已預付 $840，入住當天核銷身分證平日補助 $800 ＋ PASS 住宿券 $1,500。現場結算尾款/差額<strong>僅限「現金」或「轉帳」</strong>（現場無刷卡與電子支付服務），請預先備妥足額現金。</p>
-                  <p class="item-desc"><strong>瑞芳站前美食（午餐推薦）：</strong>林記福州胡椒餅、阿霞龍鳳腿、豐味肉羹（車站對面美食廣場，步行 3 分鐘）。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">新左營 ➔ 台北 ➔ 瑞芳</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li><strong>06:08</strong> 新左營搭自強(3000) 108 次</li>
+                    <li><strong>10:36</strong> 抵臺北，轉區間 4172 次（10:48 發）</li>
+                    <li><strong>11:38</strong> 抵瑞芳（約 11:50 出站）</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>精確班次：</strong>去程搭乘自強(3000) 108 次（山線），06:08 新左營出發、10:36 抵達臺北；同站轉乘區間車 4172 次（10:48 臺北出發 ➔ 11:38 抵達瑞芳，約 11:50 出站）。</p>
+                    <p class="item-desc"><strong>台北轉乘提醒：</strong>10:36 抵台北、10:48 發車，轉乘空檔約 12 分鐘，下車依看板直接前往宜蘭線／東部幹線月台即可。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 1 Slot 2: 13:30 -->
-            <article class="schedule-card">
+            <!-- Day 1 Slot 2 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">13:30</div>
+                <div class="time-col">11:50</div>
                 <div class="content-col">
-                  <h4 class="item-title">金瓜石山海步道漫步</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>瑞芳站前區民廣場搭乘 788 或 965 公車（班次密集約 15 分鐘一班，自刷悠遊卡），於「勸濟堂」或「瓜山國小」站下車（車程約 25 分鐘）。</p>
-                  <p class="item-desc"><strong>報時山棧道：</strong>全台最短的海景步道！下公車步行約 10 分鐘即登頂，木棧道平緩好走，360 度無死角眺望陰陽海、水湳洞與茶壺山。</p>
-                  <p class="item-desc"><strong>祈堂老街與彩虹階梯：</strong>避開遊客喧囂的舊礦山聚落，順著彩色階梯漫步拍照，安靜又極具特色。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">瑞芳午餐 & 井上天花放行李</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>西出口左轉直走，過藍色瑞峰橋即達</li>
+                    <li>步行約 5 分，可先免費寄放行李</li>
+                    <li class="note-highlight">尾款限現金／轉帳｜全天無門禁</li>
+                    <li>午餐挑選請看上方「<button type="button" onclick="switchTab('food')" class="underline text-[#9E4A2A] font-bold">美食</button>」頁</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>井上天花步行動線（約 3~5 分）：</strong>出瑞芳站西出口大廳後往左走，經屈臣氏 ➔ 7-11 ➔ 瑞芳分局 ➔ 過大路口至「埔頭車站」站牌，右轉過藍色「瑞峰橋」，過橋見二號抽水站與 OK 便利商店即達附近（拖大行李或雨天約 8~10 分，抵達後聯絡民宿；亦可在車站左巷借 YouBike 沿鐵軌經涵洞過橋歸還，2~3 分鐘內免費）。</p>
+                    <p class="item-desc"><strong>接待與入住時間：</strong>平日專人接待時間為 10:00～15:00，提早抵達可免費寄放行李；若房間已整理好可直接提早辦理入住！正式入住 15:00～19:00，全天無門禁。</p>
+                    <p class="item-desc"><strong>訂金與尾款提醒：</strong>原價 $2,800，折抵 $2,300（身分證平日補助 $800＋PASS 住宿券 $1,500）後實付 $500；訂金已付 $840，現場結算尾款／差額<strong>僅限「現金」或「轉帳」</strong>（無刷卡與電子支付），請備妥身分證正本與現金。</p>
+                    <p class="item-desc"><strong>瑞芳午餐選擇：</strong>順路先吃再過橋（中正路：蔡家鍋燒麵廣東粥、耿記牛肉麵）；先放行李再吃（民宿同條三爪子坑路：五三九海鮮熱炒、台式小館）；站前備選（明燈路：瑞芳來來熱炒店）。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 1 Slot 3: 16:30 -->
-            <article class="schedule-card">
+            <!-- Day 1 Slot 3 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">16:30</div>
+                <div class="time-col">下午 – 晚上</div>
                 <div class="content-col">
-                  <h4 class="item-title">九份老街黃昏夕陽與點燈夜景</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>金瓜石搭乘 788 或 965 公車下坡約 10 分鐘，於「九份老街」站下車。</p>
-                  <p class="item-desc"><strong>經典必訪視角：</strong>豎崎路阿妹茶樓紅燈籠街道、昇平戲院古早木門、海悅樓觀景台遠眺海灣夜景。</p>
-                  <p class="item-desc"><strong>阿柑姨芋圓：</strong>走至最頂端，點一碗綜合芋圓坐在大片玻璃景觀窗前看海景。</p>
-                  <p class="item-desc"><strong>阿蘭草仔粿：</strong>菜脯米與甜紅豆（必買外帶點心）。</p>
-                  <p class="item-desc"><strong>在地老字號：</strong>金枝紅糟肉圓、護理長的店蜂蜜滷味。</p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Day 1 Slot 4: 20:00 -->
-            <article class="schedule-card">
-              <div class="schedule-grid">
-                <div class="time-col">20:00</div>
-                <div class="content-col">
-                  <h4 class="item-title">九份老街返回瑞芳井上天花民宿</h4>
-                  <p class="item-desc"><strong>輕鬆返程：</strong>九份下山公車班次非常頻繁（末班車至 21:30～22:00），搭乘約 15 分鐘抵達瑞芳車站（或於埔頭車站下車過瑞峰橋直達民宿）。</p>
-                  <p class="item-desc"><strong>免搬行李優勢：</strong>民宿全天無門禁，白天已辦好手續且行李早已妥善放好，回房即可舒服泡澡洗漱，好好睡一覺迎接明日北海岸奇岩與金山溫泉。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">金瓜石 ➔ 九份 ➔ 回民宿</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>瑞芳搭 788 / 965 公車至金瓜石</li>
+                    <li>走報時山棧道、祈堂老街</li>
+                    <li>搭車往九份老街看夜景吃小吃</li>
+                    <li>搭公車或 Uber 回瑞芳井上天花</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>前往金瓜石：</strong>瑞芳站前區民廣場搭 788 或 965 公車（約 15 分一班，刷悠遊卡），約 25 分於「勸濟堂」或「瓜山國小」站下車。</p>
+                    <p class="item-desc"><strong>報時山棧道 & 祈堂老街：</strong>全台最短海景步道！下公車走約 10 分即登頂，木棧道平緩好走，360 度眺望陰陽海、水湳洞與茶壺山；順遊避開人潮的祈堂老街與彩虹階梯。</p>
+                    <p class="item-desc"><strong>九份老街夜景與小吃：</strong>金瓜石搭 788 / 965 下坡約 10 分於「九份老街」下車。必拍豎崎路阿妹茶樓紅燈籠、昇平戲院、海悅樓觀景台；必吃阿柑姨芋圓（景觀窗看海）、阿蘭草仔粿、金枝紅糟肉圓、護理長的店蜂蜜滷味。</p>
+                    <p class="item-desc"><strong>返回井上天花：</strong>九份下山公車末班約 21:30～22:00（約 15 分抵瑞芳或埔頭車站過橋直達民宿），想省力也可直接叫 Uber。白天行李已放好且全天無門禁，回房即可放鬆休息。</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -4334,62 +5005,119 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
             <div class="day-header">
               <div class="day-header-top">
                 <span class="day-label">DAY 2</span>
-                <h3 class="day-title">12/10（四）野柳・金山・台北大同（宿拾光行旅）</h3>
+                <h3 class="day-title">12/10（四）野柳・金山・大稻埕</h3>
               </div>
-              <p class="day-meta">住宿：台北大同「拾光行旅」 ｜ 票券：今晨開通北北基 2 日券</p>
+              <p class="day-meta">宿：台北大同 拾光行旅 ｜ 票券：台鐵券 ＋ Uber 折抵券（點各時段看詳細）</p>
             </div>
 
-            <!-- Day 2 Slot 1: 08:45 -->
-            <article class="schedule-card">
+            <!-- Day 2 Slot 1 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">08:45</div>
+                <div class="time-col">09:00</div>
                 <div class="content-col">
-                  <h4 class="item-title">瑞芳出發經基隆轉運站至野柳地質公園</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>今晨開通北北基 2 日券。瑞芳站前搭乘 788 公車（約 40 分鐘，刷北北基 2 日券）直達基隆轉運站，同站轉乘 790 或 862 公車（約 35 分鐘，刷 2 日券）至「野柳」站下車，步行約 10 分鐘抵達入口。</p>
-                  <p class="item-desc"><strong>行李寄放：</strong>抵達後將大行李存放在「野柳遊客中心」大型投幣置物櫃，一身輕鬆進園散步！</p>
-                  <p class="item-desc"><strong>必看海岸奇岩（門票 $120，純戶外）：</strong>女王頭、俏皮公主、蜂窩岩、海蝕平台與豆腐岩，世界級鬼斧神工海岸美景。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">瑞芳 ➔ 基隆車站放行李</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>搭台鐵區間車至八堵轉往基隆</li>
+                    <li>車程約 35 分，行李寄放基隆車站</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>台鐵轉乘動線：</strong>持台鐵 3 日周遊券，由瑞芳車站搭乘區間車至八堵站轉乘往基隆區間車（總車程約 35 分鐘）。</p>
+                    <p class="item-desc"><strong>行李寄放策略：</strong>抵達基隆車站後，直接將大行李寄放於基隆車站置物櫃／行李房，後續前往野柳與金山全程輕裝免拖行李！</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 2 Slot 2: 12:30 -->
-            <article class="schedule-card">
+            <!-- Day 2 Slot 2 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">12:30</div>
+                <div class="time-col">10:00 – 12:00</div>
                 <div class="content-col">
-                  <h4 class="item-title">金山老街（金包里老街）美食聚落</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>野柳站搭乘 790、862 或 716 公車（車程約 15 分鐘，刷 2 日券），於「金山區公所（老街）」站下車。</p>
-                  <p class="item-desc"><strong>金包里鴨肉：</strong>漳聖宮開漳聖王廟口前自己端菜，肉質甜嫩香醇，是在地最道地的老街體驗！</p>
-                  <p class="item-desc"><strong>阿玉蔴粩：</strong>多種口味香酥不黏牙，最佳伴手禮。</p>
-                  <p class="item-desc"><strong>老街名點：</strong>雪豹冰城地瓜冰、獅子林餅舖一口酥、王肉包。</p>
-                  <p class="item-desc"><strong>周邊散步：</strong>吃飽後若時間充裕，可順著老街步行 15 分鐘至「獅頭山公園步道」遠眺著名的燭台雙嶼。</p>
-                  <p class="nearby-note">附近溫泉：中山溫泉公園免費泡腳池（老街步行 3 分）、舊金山總督溫泉（湯屋／露天風呂）、沐舍溫泉渡假酒店（個人湯屋）。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">野柳地質公園</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>基隆轉運站搭 790 / 862 公車</li>
+                    <li>或直接搭 Uber／計程車（約 25 分）</li>
+                    <li>看女王頭奇岩（門票 $120）</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>乘車選擇：</strong>於基隆轉運站搭 790 或 862 公車（刷悠遊卡）至「野柳」站步行約 10 分抵達入口；若趕時間或不想等公車，4 人直接叫 Uber／計程車（約 25 分，可用 300 元折抵券）最省力。</p>
+                    <p class="item-desc"><strong>必看海岸奇岩（全票 $120，純戶外）：</strong>女王頭、俏皮公主、蜂窩岩、海蝕平台與豆腐岩，世界級鬼斧神工海岸景觀。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 2 Slot 3: 15:30 -->
-            <article class="schedule-card">
+            <!-- Day 2 Slot 3 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">15:30</div>
+                <div class="time-col">12:15 – 14:30</div>
                 <div class="content-col">
-                  <h4 class="item-title">金山搭車直達台北車站入住台北大同拾光行旅</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>金山老街搭乘國光客運 1815 直達車（平日班次密集，車程約 75 分鐘直達台北車站，另刷悠遊卡約 $125）。北車轉乘捷運橘線至「大橋頭站」（刷 2 日券），由 1 號出口步行 3 分鐘即達民宿。</p>
-                  <p class="item-desc"><strong>行李提醒：</strong>拾光行旅為質樸文青街屋無電梯，建議四人以登機箱或軟袋為主，重物可寄放 1 樓，上下樓輕鬆不費力。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">金山老街午餐</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>搭 862 / 1815 公車或計程車（約 15 分）</li>
+                    <li>大碗螃蟹、朱家卜肉、金包里鴨肉</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>乘車動線：</strong>野柳站搭 862 或 1815 公車（刷悠遊卡），或直接搭計程車（約 15 分）於金山老街下車。</p>
+                    <p class="item-desc"><strong>週四正常營業必吃：</strong>金山大碗螃蟹（澎湃海鮮粥麵）、朱家卜肉（現炸香酥）、金包里鴨肉（廣安宮廟口自己端菜最道地）；伴手禮推薦阿玉蔴粩、雪豹冰城地瓜冰、獅子林一口酥。</p>
+                    <p class="item-desc"><strong>周邊散步：</strong>吃飽若時間充裕，可從老街步行 15 分至「獅頭山公園步道」遠眺燭台雙嶼。</p>
+                    <p class="nearby-note">附近溫泉：中山溫泉公園免費泡腳池（老街步行 3 分）、舊金山總督溫泉、沐舍溫泉渡假酒店。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 2 Slot 4: 18:00 -->
-            <article class="schedule-card">
+            <!-- Day 2 Slot 4 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">18:00</div>
+                <div class="time-col">14:30 – 17:00</div>
                 <div class="content-col">
-                  <h4 class="item-title">延三夜市在地老味道與碼頭河岸晚風</h4>
-                  <p class="item-desc"><strong>大橋頭老牌筒仔米糕：</strong>米粒香 Q 淋甜辣醬超對味。</p>
-                  <p class="item-desc"><strong>施家鮮肉湯圓：</strong>外皮軟糯、爆漿鮮肉內餡。</p>
-                  <p class="item-desc"><strong>在地老味道：</strong>高麗菜飯原汁排骨湯、魏祥記純糖麻糬。</p>
-                  <p class="item-desc"><strong>河岸漫步：</strong>晚餐後散步 10～15 分鐘至碼頭河岸貨櫃市集，坐在河畔吹晚風喝飲品，眺望淡水河兩岸夜景超放鬆。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">返基隆取行李 ➔ 拾光行旅</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>搭公車或 Uber 回基隆取行李（約 30 分）</li>
+                    <li>搭台鐵區間車直達台北車站</li>
+                    <li>轉捷運至「大橋頭站 1A 出口」</li>
+                    <li>約 17:00 抵拾光行旅（2 樓無電梯）</li>
+                    <li class="note-highlight">門口可按服務鈴，請人員協助搬行李</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>回基隆轉台鐵：</strong>自金山老街搭公車（790 / 862）或叫 Uber／計程車（約 30 分，長程可優先用 Uber 300 元券）返基隆車站取行李，再持台鐵周遊券搭區間車直達台北車站。</p>
+                    <p class="item-desc"><strong>捷運與入住提醒：</strong>北車轉乘台北捷運至「大橋頭站 1A 出口」（刷悠遊卡），步行約 3 分抵拾光行旅。旅宿位於 2 樓無電梯，<strong>抵達門口可按服務鈴請人員協助搬行李</strong>。</p>
+                    <p class="item-desc"><strong>住宿核銷提醒：</strong>旅伴 B 須攜帶身分證正本核銷平日補助 $800＋PASS 住宿券 $1,500（原價 $3,261 折抵後實付 $961）。</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Day 2 Slot 5 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
+              <div class="schedule-grid">
+                <div class="time-col">傍晚 – 晚上</div>
+                <div class="content-col">
+                  <div class="item-title-row">
+                    <h4 class="item-title">大稻埕碼頭 & 延三夜市</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>傍晚散步大稻埕貨櫃市集看夕陽</li>
+                    <li>晚餐逛對面延三夜市（湯圓、排骨湯）</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>大稻埕碼頭河岸：</strong>傍晚從拾光行旅散步 10～15 分至碼頭貨櫃市集，在淡水河畔吹晚風、喝飲品看夕陽與夜景。</p>
+                    <p class="item-desc"><strong>延三夜市必比登晚餐：</strong>就在旅宿正對面！必吃施家鮮肉湯圓（外皮軟糯爆漿鮮肉）、灶頂原汁排骨湯（配高麗菜飯），也可順吃大橋頭老牌筒仔米糕、魏祥記純糖麻糬。</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -4400,84 +5128,331 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
             <div class="day-header">
               <div class="day-header-top">
                 <span class="day-label">DAY 3</span>
-                <h3 class="day-title">12/11（五）陽明山・大稻埕・返程高雄</h3>
+                <h3 class="day-title">12/11（五）陽明山・返程高雄</h3>
               </div>
-              <p class="day-meta">票券：北北基 2 日券（捷運／公車） ｜ 台鐵周遊券（南下長途）</p>
+              <p class="day-meta">票券：Uber 300 元折抵券 ＋ 台鐵 3 日周遊券（點各時段看詳細）</p>
             </div>
 
-            <!-- Day 3 Slot 1: 08:30 -->
-            <article class="schedule-card">
+            <!-- Day 3 Slot 1 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">08:30</div>
+                <div class="time-col">上午</div>
                 <div class="content-col">
-                  <h4 class="item-title">拾光行旅出發經捷運劍潭站至陽明山國家公園</h4>
-                  <p class="item-desc"><strong>行李策略：</strong>退房後直接將行李免費寄放在「拾光行旅」，一身輕裝出發陽明山！</p>
-                  <p class="item-desc"><strong>乘車動線：</strong>大橋頭站搭捷運至民權西路轉紅線至「劍潭站」（約 15 分鐘，刷 2 日券）。由 1 號出口搭乘紅 5 公車（約 35 分鐘，刷 2 日券）至陽明山總站，同站轉乘 108 陽明山遊園公車。</p>
-                  <p class="item-desc"><strong>小油坑地熱（下車走 2 分免爬山）：</strong>近距離觀賞後火山硫磺噴氣孔與陣陣白煙地熱，景觀震撼且不用爬陡坡。</p>
-                  <p class="item-desc"><strong>冷水坑足湯（免爬坡最省體力）：</strong>享受免費公共溫泉泡腳池（12 月微涼泡腳超級暖和舒暢），順訪牛奶湖觀景台與菁山吊橋。</p>
-                  <p class="nearby-note">附近溫泉：陽明山中國麗緻大飯店（白磺泉湯屋）、行義路溫泉區皇池／川湯（下山順路，雙人湯屋）。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">搭 Uber 上陽明山</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>退房寄放行李於拾光行旅</li>
+                    <li>直接叫 Uber 上山（用 300 元券）</li>
+                    <li>搭紅5 / 小15 / 小15區串聯景點</li>
+                    <li>遊擎天岡、冷水坑、小油坑</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>行李與上山策略：</strong>退房後直接將行李免費寄放在「拾光行旅」，四人輕裝直接叫 Uber 上陽明山（使用 300 元折抵券），省去捷運轉公車排隊奔波。</p>
+                    <p class="item-desc"><strong>山上移動與景點：</strong>利用紅 5、小 15、小 15 區公車（刷悠遊卡）串聯：<strong>擎天岡</strong>（遼闊平緩大草原）、<strong>冷水坑</strong>（免費公共溫泉泡腳池＋牛奶湖與菁山吊橋）、<strong>小油坑</strong>（下車走 2 分免爬山看震撼火山硫磺白煙）。</p>
+                    <p class="nearby-note">附近溫泉參考：陽明山中國麗緻大飯店（白磺泉湯屋）、行義路溫泉區皇池／川湯（下山順路）。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 3 Slot 2: 12:30 -->
-            <article class="schedule-card">
+            <!-- Day 3 Slot 2 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">12:30</div>
+                <div class="time-col">午餐</div>
                 <div class="content-col">
-                  <h4 class="item-title">大稻埕慈聖宮美食與老字號名產採買</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>搭乘紅 5 公車下山至劍潭站，轉捷運回「大橋頭站」領取寄放的行李。</p>
-                  <p class="item-desc"><strong>慈聖宮美食：</strong>大稻埕商圈步行 5 分鐘，在大榕樹下品嚐葉家肉粥、許仔豬腳麵線、原汁排骨湯，滿滿台灣老台北廟口情懷。</p>
-                  <p class="item-desc"><strong>加福奇士蛋糕專門店（延平北路二段 72 號）：</strong>金黃酥脆酥皮包裹鹹甜鬆軟蛋糕，熱騰騰出爐香濃誘人，大稻埕老字號必買台式名產伴手禮。</p>
-                  <p class="item-desc"><strong>迪化街散步伴手禮：</strong>合興壹玖肆柒手作鬆糕、妙口四神湯肉包、傳統南北貨與茶葉，送禮自用皆宜。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">陽明山餐廳</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li><strong>異國：</strong>想 陽明山、豆留森林</li>
+                    <li><strong>台式：</strong>青菜園、松竹園</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>異國料理（美軍宿舍群）：</strong>想 陽明山（義式排餐、落羽松庭園）；豆留森林（竹林日式老宅早午餐與精品咖啡）。</p>
+                    <p class="item-desc"><strong>台式料理（山產土雞）：</strong>青菜園（竹子湖必吃白斬雞與地瓜湯）；松竹園（米其林必比登黃金脆皮雞）。</p>
+                    <p class="item-desc"><strong>貼心提醒：</strong>熱門餐廳平日中午也容易排隊，建議前一晚或早上先電話確認候位與公休狀況。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 3 Slot 3: 15:30 -->
-            <article class="schedule-card">
+            <!-- Day 3 Slot 3 -->
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">15:30</div>
+                <div class="time-col">下午 – 晚上</div>
                 <div class="content-col">
-                  <h4 class="item-title">台北車站搭乘台鐵返抵高雄新左營車站</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>大橋頭站搭乘捷運約 10 分鐘抵達「台北車站」，持事先以 Taiwan PASS 劃好座位的車票進站乘車。</p>
-                  <p class="item-desc"><strong>建議班次：</strong>預訂週五下午 EMU3000 新自強號或普悠瑪南下直達車（車程約 4～4.5 小時），約 19:30～21:00 順利返抵新左營，圓滿完成 3 天豐富山海行！</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">下山取行李 ➔ 返程高雄</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>下山回大橋頭站取行李 ➔ 台北車站</li>
+                    <li><strong>18:13</strong> 搭自強(3000) 145 次（海線）</li>
+                    <li><strong>22:45</strong> 抵岡山 ➔ <strong>22:56</strong> 抵新左營</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>下山與伴手禮：</strong>下午搭公車轉捷運或叫 Uber 回大橋頭站取行李；若時間充裕可順路採買大稻埕老字號「加福奇士蛋糕專門店」（延平北路二段 72 號，酥皮起酥蛋糕）或逛迪化街。</p>
+                    <p class="item-desc"><strong>返程精確班次：</strong>大橋頭站搭捷運約 10 分至台北車站，持事先劃好座位的車票統一搭乘自強(3000) 145 次（海線）：<strong>18:13 臺北出發 ➔ 22:45 抵達岡山 ➔ 22:56 抵達新左營</strong>。</p>
+                  </div>
                 </div>
               </div>
             </article>
           </div>
       </section>
 
-      <!-- Taiwan PASS 台鐵套票精簡版使用方式 -->
+      <!-- 交通與雙票券策略（TICKETS） -->
       <section class="editorial-schedule" style="margin-top: 28px;">
         <div class="day-block">
           <div class="day-header">
             <div class="day-header-top">
               <span class="day-label">TICKETS</span>
-              <h3 class="day-title">Taiwan PASS 台鐵套票精簡版使用方式</h3>
+              <h3 class="day-title">雙票券策略與台鐵班次</h3>
             </div>
-            <p class="day-meta">3 日台鐵周遊券 ＋ 北北基好玩卡 2 日券使用核心策略</p>
+            <p class="day-meta">台鐵 3 日周遊券 ＋ Uber 乘車金 300 元 × 4 張</p>
           </div>
           
           <article class="schedule-card">
-            <h4 class="item-title">台鐵 3 日周遊券（12/9～12/11 全程）</h4>
-            <p class="item-desc"><strong>預先劃位：</strong>出發前先在台鐵官網或 APP 免費劃好 12/9 去程（新自強/普悠瑪直達台北）與 12/11 回程直達新左營座位。</p>
-            <p class="item-desc"><strong>取票方式：</strong>出發當天至新左營站窗口憑 4 人身分證正本領取紙本 TR-PASS 與免費劃位實體車票。</p>
+            <h4 class="item-title">台鐵 3 日周遊券（12/9～12/11）</h4>
+            <ul class="schedule-list">
+              <li>涵蓋去回程長途自強號＋北台灣區間車</li>
+              <li><strong>去程 12/9（三）：</strong>自強(3000) 108 次（山線）06:08 新左營 ➔ 10:36 臺北</li>
+              <li><strong>轉乘區間：</strong>4172 次 10:48 臺北 ➔ 11:38 瑞芳</li>
+              <li><strong>回程 12/11（五）：</strong>自強(3000) 145 次（海線）18:13 臺北 ➔ 22:45 岡山 ➔ 22:56 新左營</li>
+            </ul>
           </article>
 
           <article class="schedule-card">
-            <h4 class="item-title">北北基好玩卡 2 日券（12/10～12/11）</h4>
-            <p class="item-desc"><strong>取卡與開卡策略：</strong>Day 1 經台北車站轉車時，先至指定櫃檯領取實體卡，<strong>當天先不要刷卡</strong>；等到 <strong>12/10（Day 2）早上搭第一班公車時才刷卡開卡</strong>！</p>
-            <p class="item-desc"><strong>無限搭乘範圍：</strong>開卡後連續 2 天無限搭乘台北捷運、市區公車（788、790、862、965、紅 5、108 遊園公車）。</p>
-          </article>
-
-          <article class="schedule-card">
-            <h4 class="item-title">額外自備悠遊卡自費段</h4>
-            <p class="item-desc"><strong>自費提醒：</strong>Day 1 瑞芳區間公車（約 $45～$60）與 Day 2 金山直達台北車站之國光客運 1815（約 $125）不在 2 日券範圍，請直接刷悠遊卡搭乘。</p>
+            <h4 class="item-title">Uber 乘車金 300 元 × 4 張</h4>
+            <ul class="schedule-list">
+              <li>單趟最高折抵 300 元（共 4 張）</li>
+              <li class="note-highlight">優先時機：車程 20 分以上、趕公車、提行李、上陽明山</li>
+              <li>降低轉車壓力，公車／捷運另刷悠遊卡</li>
+            </ul>
           </article>
         </div>
       </section>
 
+    </div>
+
+    <!-- ================= TAB PANE: 每日美食清單 ================= -->
+    <div id="pane-food" class="tab-pane space-y-5">
+      <section class="editorial-schedule">
+        <!-- Day 1 Food -->
+        <div class="day-block">
+          <div class="day-header">
+            <div class="day-header-top">
+              <span class="day-label">DAY 1</span>
+              <h3 class="day-title">瑞芳午餐 & 九份老街</h3>
+            </div>
+            <p class="day-meta">12/9（三）｜ 點擊店家可直接開啟 Google Maps</p>
+          </div>
+
+          <article class="schedule-card space-y-4">
+            <div>
+              <p class="food-group-title">順路先吃・再過橋放行李（中正路）</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E8%8A%B3%20%E8%94%A1%E5%AE%B6%E9%8D%8B%E7%87%92%E9%BA%B5%E5%BB%A3%E6%9D%B1%E7%B2%A5%20%E4%B8%AD%E6%AD%A3%E8%B7%AF14%E8%99%9F" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">蔡家 鍋燒麵 廣東粥</span>
+                    <span class="food-tag">中正路 14 號｜暖胃平價快吃</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E8%8A%B3%20%E8%80%BF%E8%A8%98%E7%89%9B%E8%82%89%E9%BA%B5%20%E4%B8%AD%E6%AD%A3%E8%B7%AF57%E8%99%9F" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">耿記牛肉麵</span>
+                    <span class="food-tag">中正路 57 號｜在地老字號麵食</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p class="food-group-title">先放行李再開吃・民宿同條路（三爪子坑路）</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E8%8A%B3%20%E4%BA%94%E4%B8%89%E4%B9%9D%E6%B5%B7%E9%AE%AE%E7%86%B1%E7%82%92%20%E4%B8%89%E7%88%AA%E5%AD%90%E5%9D%91%E8%B7%AF" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">五三九海鮮熱炒</span>
+                    <span class="food-tag">三爪子坑路｜適合四人合菜</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E8%8A%B3%20%E5%8F%B0%E5%BC%8F%E5%B0%8F%E9%A4%A8%20%E4%B8%89%E7%88%AA%E5%AD%90%E5%9D%91%E8%B7%AF34%E8%99%9F" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">台式小館</span>
+                    <span class="food-tag">三爪子坑路 34 號｜家常台菜</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p class="food-group-title">車站前備選（明燈路）</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E8%8A%B3%E4%BE%86%E4%BE%86%E7%86%B1%E7%82%92%E5%BA%97%20%E6%98%8E%E7%87%88%E8%B7%AF%E4%BA%8C%E6%AE%B556-1%E8%99%9F" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">瑞芳來來熱炒店</span>
+                    <span class="food-tag">明燈路二段 56-1 號｜出站即達</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-dotted border-borderClr/70">
+              <p class="food-group-title">九份老街小吃（傍晚～晚餐）</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%BB%BD%20%E9%98%BF%E6%9F%91%E5%A7%A8%E8%8A%8B%E5%9C%93" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">阿柑姨芋圓</span>
+                    <span class="food-tag">九份頂端｜海景窗邊吃芋圓</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%BB%BD%20%E9%98%BF%E8%98%AD%E8%8D%89%E4%BB%94%E7%B2%BF" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">阿蘭草仔粿</span>
+                    <span class="food-tag">基山街｜菜脯米、紅豆點心</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%BB%BD%20%E9%87%91%E6%9E%9D%E7%B4%85%E7%B3%9F%E8%82%89%E5%9C%93" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">金枝紅糟肉圓</span>
+                    <span class="food-tag">基山街｜九份經典老字號</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%BB%BD%20%E8%AD%B7%E7%90%86%E9%95%B7%E7%9A%84%E5%BA%97" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">護理長的店</span>
+                    <span class="food-tag">基山街｜招牌蜂蜜滷味</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Day 2 Food -->
+        <div class="day-block">
+          <div class="day-header">
+            <div class="day-header-top">
+              <span class="day-label">DAY 2</span>
+              <h3 class="day-title">金山老街 & 延三夜市</h3>
+            </div>
+            <p class="day-meta">12/10（四）｜ 均確認週四正常營業</p>
+          </div>
+
+          <article class="schedule-card space-y-4">
+            <div>
+              <p class="food-group-title">金山老街午餐（週四營業）</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%B1%B1%E5%A4%A7%E7%A2%97%E8%9E%83%E8%9F%B9" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">金山大碗螃蟹</span>
+                    <span class="food-tag">金包里街｜澎湃海鮮粥麵</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%B1%B1%20%E6%9C%B1%E5%AE%B6%E5%8D%9C%E8%82%89" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">朱家卜肉</span>
+                    <span class="food-tag">金山老街｜現炸香酥人氣小店</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%8C%85%E9%87%8C%E9%B4%A8%E8%82%89" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">金包里鴨肉</span>
+                    <span class="food-tag">廣安宮廟口｜自助端菜名店</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-dotted border-borderClr/70">
+              <p class="food-group-title">延三夜市晚餐（拾光行旅正對面）</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E5%BB%B6%E4%B8%89%E5%A4%9C%E5%B8%82%20%E6%96%BD%E5%AE%B6%E9%AE%AE%E8%82%89%E6%B9%AF%E5%9C%93" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">施家鮮肉湯圓</span>
+                    <span class="food-tag">延平北路三段｜米其林必比登</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E5%BB%B6%E4%B8%89%E5%A4%9C%E5%B8%82%20%E7%81%B6%E9%A0%82%E5%8E%9F%E6%B1%81%E6%8E%92%E9%AA%A8%E6%B9%AF" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">灶頂原汁排骨湯</span>
+                    <span class="food-tag">延平北路三段｜必比登高麗菜飯</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Day 3 Food -->
+        <div class="day-block">
+          <div class="day-header">
+            <div class="day-header-top">
+              <span class="day-label">DAY 3</span>
+              <h3 class="day-title">陽明山午餐挑選</h3>
+            </div>
+            <p class="day-meta">12/11（五）｜ 異國咖啡館或山產台菜</p>
+          </div>
+
+          <article class="schedule-card space-y-4">
+            <div>
+              <p class="food-group-title">異國料理・美軍宿舍群</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E6%83%B3%20%E9%99%BD%E6%98%8E%E5%B1%B1" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">想 陽明山</span>
+                    <span class="food-tag">美軍宿舍｜義式排餐、落羽松</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=CAMA%20COFFEE%20ROASTERS%20%E8%B1%86%E7%95%99%E6%A3%AE%E6%9E%97" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">豆留森林</span>
+                    <span class="food-tag">竹林老宅｜早午餐與精品咖啡</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-dotted border-borderClr/70">
+              <p class="food-group-title">台式料理・必吃土雞野菜</p>
+              <div class="food-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=%E9%99%BD%E6%98%8E%E5%B1%B1%20%E9%9D%92%E8%8F%9C%E5%9C%92" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">青菜園</span>
+                    <span class="food-tag">竹子湖｜超人氣白斬雞、地瓜湯</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=%E9%99%BD%E6%98%8E%E5%B1%B1%20%E6%9D%BE%E7%AB%B9%E5%9C%92" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div>
+                    <span class="food-name">松竹園</span>
+                    <span class="food-tag">永公路｜必比登黃金脆皮雞</span>
+                  </div>
+                  <span class="food-map-btn">地圖 ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
 
     <div id="pane-day1" class="tab-pane space-y-4">
@@ -4487,62 +5462,76 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
             <div class="day-header">
               <div class="day-header-top">
                 <span class="day-label">DAY 1</span>
-                <h3 class="day-title">12/9（三）瑞芳・金瓜石・九份（宿瑞芳井上天花）</h3>
+                <h3 class="day-title">12/9（三）瑞芳・金瓜石・九份</h3>
               </div>
-              <p class="day-meta">住宿：瑞芳「井上天花」 ｜ 票券：啟用台鐵 3 日周遊券</p>
+              <p class="day-meta">宿：瑞芳 井上天花 ｜ 票券：台鐵 3 日周遊券（點各時段看詳細）</p>
             </div>
 
-            <!-- Day 1 Slot 1: 08:52 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">08:52</div>
+                <div class="time-col">06:08 – 11:38</div>
                 <div class="content-col">
-                  <h4 class="item-title">高雄新左營出發至台北車站與瑞芳車站</h4>
-                  <p class="item-desc"><strong>建議班次：</strong>首選 178 次普悠瑪（08:52 新左營發車、13:45 抵台北），或 116 次新自強（09:31 發車、14:00 抵台北）。在台北站轉乘宜蘭線區間車，約 45 分鐘抵達瑞芳車站。</p>
-                  <p class="item-desc"><strong>井上天花步行動線（約 3~5 分）：</strong>出瑞芳站西出口大廳後往左走，沿途經屈臣氏 ➔ 7-11 ➔ 瑞芳分局 ➔ 過大路口至「埔頭車站」站牌，右轉過藍色「瑞峰橋」，過橋即見二號抽水站與 OK 便利商店，民宿就在附近（若拖大行李或遇雨天約 8~10 分鐘，抵達後請聯絡民宿；亦可在車站左巷租借 YouBike 沿鐵軌經涵洞過橋歸還，2~3 分鐘內免費；搭公車則於「埔頭車站」下車過橋即達）。</p>
-                  <p class="item-desc"><strong>接待大廳與行李策略：</strong>平日接待時間為 10:00～15:00（專人服務），提早抵達可在營業時間內先免費寄放行李；若房間已整理好可直接提早辦理入住！正式入住時間為 15:00～19:00，全天無門禁，建議抵達時先至民宿辦妥入住程序，時間更自由充裕。</p>
-                  <p class="item-desc"><strong>訂金與尾款結算提醒：</strong>原價 $2,800，折抵 $2,300 後實付 $500。訂金已預付 $840，入住當天核銷身分證平日補助 $800 ＋ PASS 住宿券 $1,500。現場結算尾款/差額<strong>僅限「現金」或「轉帳」</strong>（現場無刷卡與電子支付服務），請預先備妥足額現金。</p>
-                  <p class="item-desc"><strong>瑞芳站前美食（午餐推薦）：</strong>林記福州胡椒餅、阿霞龍鳳腿、豐味肉羹（車站對面美食廣場，步行 3 分鐘）。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">新左營 ➔ 台北 ➔ 瑞芳</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li><strong>06:08</strong> 新左營搭自強(3000) 108 次</li>
+                    <li><strong>10:36</strong> 抵臺北，轉區間 4172 次（10:48 發）</li>
+                    <li><strong>11:38</strong> 抵瑞芳（約 11:50 出站）</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>精確班次：</strong>去程搭乘自強(3000) 108 次（山線），06:08 新左營出發、10:36 抵達臺北；同站轉乘區間車 4172 次（10:48 臺北出發 ➔ 11:38 抵達瑞芳，約 11:50 出站）。</p>
+                    <p class="item-desc"><strong>台北轉乘提醒：</strong>10:36 抵台北、10:48 發車，轉乘空檔約 12 分鐘，下車依看板直接前往宜蘭線／東部幹線月台即可。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 1 Slot 2: 13:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">13:30</div>
+                <div class="time-col">11:50</div>
                 <div class="content-col">
-                  <h4 class="item-title">金瓜石山海步道漫步</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>瑞芳站前區民廣場搭乘 788 或 965 公車（班次密集約 15 分鐘一班，自刷悠遊卡），於「勸濟堂」或「瓜山國小」站下車（車程約 25 分鐘）。</p>
-                  <p class="item-desc"><strong>報時山棧道：</strong>全台最短的海景步道！下公車步行約 10 分鐘即登頂，木棧道平緩好走，360 度無死角眺望陰陽海、水湳洞與茶壺山。</p>
-                  <p class="item-desc"><strong>祈堂老街與彩虹階梯：</strong>避開遊客喧囂的舊礦山聚落，順著彩色階梯漫步拍照，安靜又極具特色。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">瑞芳午餐 & 井上天花放行李</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>西出口左轉直走，過藍色瑞峰橋即達</li>
+                    <li>步行約 5 分，可先免費寄放行李</li>
+                    <li class="note-highlight">尾款限現金／轉帳｜全天無門禁</li>
+                    <li>午餐挑選請看上方「<button type="button" onclick="switchTab('food')" class="underline text-[#9E4A2A] font-bold">美食</button>」頁</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>井上天花步行動線（約 3~5 分）：</strong>出瑞芳站西出口大廳後往左走，經屈臣氏 ➔ 7-11 ➔ 瑞芳分局 ➔ 過大路口至「埔頭車站」站牌，右轉過藍色「瑞峰橋」，過橋見二號抽水站與 OK 便利商店即達附近（拖大行李或雨天約 8~10 分，抵達後聯絡民宿；亦可在車站左巷借 YouBike 沿鐵軌經涵洞過橋歸還，2~3 分鐘內免費）。</p>
+                    <p class="item-desc"><strong>接待與入住時間：</strong>平日專人接待時間為 10:00～15:00，提早抵達可免費寄放行李；若房間已整理好可直接提早辦理入住！正式入住 15:00～19:00，全天無門禁。</p>
+                    <p class="item-desc"><strong>訂金與尾款提醒：</strong>原價 $2,800，折抵 $2,300（身分證平日補助 $800＋PASS 住宿券 $1,500）後實付 $500；訂金已付 $840，現場結算尾款／差額<strong>僅限「現金」或「轉帳」</strong>（無刷卡與電子支付），請備妥身分證正本與現金。</p>
+                    <p class="item-desc"><strong>瑞芳午餐選擇：</strong>順路先吃再過橋（中正路：蔡家鍋燒麵廣東粥、耿記牛肉麵）；先放行李再吃（民宿同條三爪子坑路：五三九海鮮熱炒、台式小館）；站前備選（明燈路：瑞芳來來熱炒店）。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 1 Slot 3: 16:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">16:30</div>
+                <div class="time-col">下午 – 晚上</div>
                 <div class="content-col">
-                  <h4 class="item-title">九份老街黃昏夕陽與點燈夜景</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>金瓜石搭乘 788 或 965 公車下坡約 10 分鐘，於「九份老街」站下車。</p>
-                  <p class="item-desc"><strong>經典必訪視角：</strong>豎崎路阿妹茶樓紅燈籠街道、昇平戲院古早木門、海悅樓觀景台遠眺海灣夜景。</p>
-                  <p class="item-desc"><strong>阿柑姨芋圓：</strong>走至最頂端，點一碗綜合芋圓坐在大片玻璃景觀窗前看海景。</p>
-                  <p class="item-desc"><strong>阿蘭草仔粿：</strong>菜脯米與甜紅豆（必買外帶點心）。</p>
-                  <p class="item-desc"><strong>在地老字號：</strong>金枝紅糟肉圓、護理長的店蜂蜜滷味。</p>
-                </div>
-              </div>
-            </article>
-
-            <!-- Day 1 Slot 4: 20:00 -->
-            <article class="schedule-card">
-              <div class="schedule-grid">
-                <div class="time-col">20:00</div>
-                <div class="content-col">
-                  <h4 class="item-title">九份老街返回瑞芳井上天花民宿</h4>
-                  <p class="item-desc"><strong>輕鬆返程：</strong>九份下山公車班次非常頻繁（末班車至 21:30～22:00），搭乘約 15 分鐘抵達瑞芳車站（或於埔頭車站下車過瑞峰橋直達民宿）。</p>
-                  <p class="item-desc"><strong>免搬行李優勢：</strong>民宿全天無門禁，白天已辦好手續且行李早已妥善放好，回房即可舒服泡澡洗漱，好好睡一覺迎接明日北海岸奇岩與金山溫泉。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">金瓜石 ➔ 九份 ➔ 回民宿</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>瑞芳搭 788 / 965 公車至金瓜石</li>
+                    <li>走報時山棧道、祈堂老街</li>
+                    <li>搭車往九份老街看夜景吃小吃</li>
+                    <li>搭公車或 Uber 回瑞芳井上天花</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>前往金瓜石：</strong>瑞芳站前區民廣場搭 788 或 965 公車（約 15 分一班，刷悠遊卡），約 25 分於「勸濟堂」或「瓜山國小」站下車。</p>
+                    <p class="item-desc"><strong>報時山棧道 & 祈堂老街：</strong>全台最短海景步道！下公車走約 10 分即登頂，木棧道平緩好走，360 度眺望陰陽海、水湳洞與茶壺山；順遊避開人潮的祈堂老街與彩虹階梯。</p>
+                    <p class="item-desc"><strong>九份老街夜景與小吃：</strong>金瓜石搭 788 / 965 下坡約 10 分於「九份老街」下車。必拍豎崎路阿妹茶樓紅燈籠、昇平戲院、海悅樓觀景台；必吃阿柑姨芋圓（景觀窗看海）、阿蘭草仔粿、金枝紅糟肉圓、護理長的店蜂蜜滷味。</p>
+                    <p class="item-desc"><strong>返回井上天花：</strong>九份下山公車末班約 21:30～22:00（約 15 分抵瑞芳或埔頭車站過橋直達民宿），想省力也可直接叫 Uber。白天行李已放好且全天無門禁，回房即可放鬆休息。</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -4557,62 +5546,114 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
             <div class="day-header">
               <div class="day-header-top">
                 <span class="day-label">DAY 2</span>
-                <h3 class="day-title">12/10（四）野柳・金山・台北大同（宿拾光行旅）</h3>
+                <h3 class="day-title">12/10（四）野柳・金山・大稻埕</h3>
               </div>
-              <p class="day-meta">住宿：台北大同「拾光行旅」 ｜ 票券：今晨開通北北基 2 日券</p>
+              <p class="day-meta">宿：台北大同 拾光行旅 ｜ 票券：台鐵券 ＋ Uber 折抵券（點各時段看詳細）</p>
             </div>
 
-            <!-- Day 2 Slot 1: 08:45 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">08:45</div>
+                <div class="time-col">09:00</div>
                 <div class="content-col">
-                  <h4 class="item-title">瑞芳出發經基隆轉運站至野柳地質公園</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>今晨開通北北基 2 日券。瑞芳站前搭乘 788 公車（約 40 分鐘，刷北北基 2 日券）直達基隆轉運站，同站轉乘 790 或 862 公車（約 35 分鐘，刷 2 日券）至「野柳」站下車，步行約 10 分鐘抵達入口。</p>
-                  <p class="item-desc"><strong>行李寄放：</strong>抵達後將大行李存放在「野柳遊客中心」大型投幣置物櫃，一身輕鬆進園散步！</p>
-                  <p class="item-desc"><strong>必看海岸奇岩（門票 $120，純戶外）：</strong>女王頭、俏皮公主、蜂窩岩、海蝕平台與豆腐岩，世界級鬼斧神工海岸美景。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">瑞芳 ➔ 基隆車站放行李</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>搭台鐵區間車至八堵轉往基隆</li>
+                    <li>車程約 35 分，行李寄放基隆車站</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>台鐵轉乘動線：</strong>持台鐵 3 日周遊券，由瑞芳車站搭乘區間車至八堵站轉乘往基隆區間車（總車程約 35 分鐘）。</p>
+                    <p class="item-desc"><strong>行李寄放策略：</strong>抵達基隆車站後，直接將大行李寄放於基隆車站置物櫃／行李房，後續前往野柳與金山全程輕裝免拖行李！</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 2 Slot 2: 12:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">12:30</div>
+                <div class="time-col">10:00 – 12:00</div>
                 <div class="content-col">
-                  <h4 class="item-title">金山老街（金包里老街）美食聚落</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>野柳站搭乘 790、862 或 716 公車（車程約 15 分鐘，刷 2 日券），於「金山區公所（老街）」站下車。</p>
-                  <p class="item-desc"><strong>金包里鴨肉：</strong>漳聖宮開漳聖王廟口前自己端菜，肉質甜嫩香醇，是在地最道地的老街體驗！</p>
-                  <p class="item-desc"><strong>阿玉蔴粩：</strong>多種口味香酥不黏牙，最佳伴手禮。</p>
-                  <p class="item-desc"><strong>老街名點：</strong>雪豹冰城地瓜冰、獅子林餅舖一口酥、王肉包。</p>
-                  <p class="item-desc"><strong>周邊散步：</strong>吃飽後若時間充裕，可順著老街步行 15 分鐘至「獅頭山公園步道」遠眺著名的燭台雙嶼。</p>
-                  <p class="nearby-note">附近溫泉：中山溫泉公園免費泡腳池（老街步行 3 分）、舊金山總督溫泉（湯屋／露天風呂）、沐舍溫泉渡假酒店（個人湯屋）。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">野柳地質公園</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>基隆轉運站搭 790 / 862 公車</li>
+                    <li>或直接搭 Uber／計程車（約 25 分）</li>
+                    <li>看女王頭奇岩（門票 $120）</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>乘車選擇：</strong>於基隆轉運站搭 790 或 862 公車（刷悠遊卡）至「野柳」站步行約 10 分抵達入口；若趕時間或不想等公車，4 人直接叫 Uber／計程車（約 25 分，可用 300 元折抵券）最省力。</p>
+                    <p class="item-desc"><strong>必看海岸奇岩（全票 $120，純戶外）：</strong>女王頭、俏皮公主、蜂窩岩、海蝕平台與豆腐岩，世界級鬼斧神工海岸景觀。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 2 Slot 3: 15:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">15:30</div>
+                <div class="time-col">12:15 – 14:30</div>
                 <div class="content-col">
-                  <h4 class="item-title">金山搭車直達台北車站入住台北大同拾光行旅</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>金山老街搭乘國光客運 1815 直達車（平日班次密集，車程約 75 分鐘直達台北車站，另刷悠遊卡約 $125）。北車轉乘捷運橘線至「大橋頭站」（刷 2 日券），由 1 號出口步行 3 分鐘即達民宿。</p>
-                  <p class="item-desc"><strong>行李提醒：</strong>拾光行旅為質樸文青街屋無電梯，建議四人以登機箱或軟袋為主，重物可寄放 1 樓，上下樓輕鬆不費力。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">金山老街午餐</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>搭 862 / 1815 公車或計程車（約 15 分）</li>
+                    <li>大碗螃蟹、朱家卜肉、金包里鴨肉</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>乘車動線：</strong>野柳站搭 862 或 1815 公車（刷悠遊卡），或直接搭計程車（約 15 分）於金山老街下車。</p>
+                    <p class="item-desc"><strong>週四正常營業必吃：</strong>金山大碗螃蟹（澎湃海鮮粥麵）、朱家卜肉（現炸香酥）、金包里鴨肉（廣安宮廟口自己端菜最道地）；伴手禮推薦阿玉蔴粩、雪豹冰城地瓜冰、獅子林一口酥。</p>
+                    <p class="item-desc"><strong>周邊散步：</strong>吃飽若時間充裕，可從老街步行 15 分至「獅頭山公園步道」遠眺燭台雙嶼。</p>
+                    <p class="nearby-note">附近溫泉：中山溫泉公園免費泡腳池（老街步行 3 分）、舊金山總督溫泉、沐舍溫泉渡假酒店。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 2 Slot 4: 18:00 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">18:00</div>
+                <div class="time-col">14:30 – 17:00</div>
                 <div class="content-col">
-                  <h4 class="item-title">延三夜市在地老味道與碼頭河岸晚風</h4>
-                  <p class="item-desc"><strong>大橋頭老牌筒仔米糕：</strong>米粒香 Q 淋甜辣醬超對味。</p>
-                  <p class="item-desc"><strong>施家鮮肉湯圓：</strong>外皮軟糯、爆漿鮮肉內餡。</p>
-                  <p class="item-desc"><strong>在地老味道：</strong>高麗菜飯原汁排骨湯、魏祥記純糖麻糬。</p>
-                  <p class="item-desc"><strong>河岸漫步：</strong>晚餐後散步 10～15 分鐘至碼頭河岸貨櫃市集，坐在河畔吹晚風喝飲品，眺望淡水河兩岸夜景超放鬆。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">返基隆取行李 ➔ 拾光行旅</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>搭公車或 Uber 回基隆取行李（約 30 分）</li>
+                    <li>搭台鐵區間車直達台北車站</li>
+                    <li>轉捷運至「大橋頭站 1A 出口」</li>
+                    <li>約 17:00 抵拾光行旅（2 樓無電梯）</li>
+                    <li class="note-highlight">門口可按服務鈴，請人員協助搬行李</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>回基隆轉台鐵：</strong>自金山老街搭公車（790 / 862）或叫 Uber／計程車（約 30 分，長程可優先用 Uber 300 元券）返基隆車站取行李，再持台鐵周遊券搭區間車直達台北車站。</p>
+                    <p class="item-desc"><strong>捷運與入住提醒：</strong>北車轉乘台北捷運至「大橋頭站 1A 出口」（刷悠遊卡），步行約 3 分抵拾光行旅。旅宿位於 2 樓無電梯，<strong>抵達門口可按服務鈴請人員協助搬行李</strong>。</p>
+                    <p class="item-desc"><strong>住宿核銷提醒：</strong>旅伴 B 須攜帶身分證正本核銷平日補助 $800＋PASS 住宿券 $1,500（原價 $3,261 折抵後實付 $961）。</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
+              <div class="schedule-grid">
+                <div class="time-col">傍晚 – 晚上</div>
+                <div class="content-col">
+                  <div class="item-title-row">
+                    <h4 class="item-title">大稻埕碼頭 & 延三夜市</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>傍晚散步大稻埕貨櫃市集看夕陽</li>
+                    <li>晚餐逛對面延三夜市（湯圓、排骨湯）</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>大稻埕碼頭河岸：</strong>傍晚從拾光行旅散步 10～15 分至碼頭貨櫃市集，在淡水河畔吹晚風、喝飲品看夕陽與夜景。</p>
+                    <p class="item-desc"><strong>延三夜市必比登晚餐：</strong>就在旅宿正對面！必吃施家鮮肉湯圓（外皮軟糯爆漿鮮肉）、灶頂原汁排骨湯（配高麗菜飯），也可順吃大橋頭老牌筒仔米糕、魏祥記純糖麻糬。</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -4627,48 +5668,72 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
             <div class="day-header">
               <div class="day-header-top">
                 <span class="day-label">DAY 3</span>
-                <h3 class="day-title">12/11（五）陽明山・大稻埕・返程高雄</h3>
+                <h3 class="day-title">12/11（五）陽明山・返程高雄</h3>
               </div>
-              <p class="day-meta">票券：北北基 2 日券（捷運／公車） ｜ 台鐵周遊券（南下長途）</p>
+              <p class="day-meta">票券：Uber 300 元折抵券 ＋ 台鐵 3 日周遊券（點各時段看詳細）</p>
             </div>
 
-            <!-- Day 3 Slot 1: 08:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">08:30</div>
+                <div class="time-col">上午</div>
                 <div class="content-col">
-                  <h4 class="item-title">拾光行旅出發經捷運劍潭站至陽明山國家公園</h4>
-                  <p class="item-desc"><strong>行李策略：</strong>退房後直接將行李免費寄放在「拾光行旅」，一身輕裝出發陽明山！</p>
-                  <p class="item-desc"><strong>乘車動線：</strong>大橋頭站搭捷運至民權西路轉紅線至「劍潭站」（約 15 分鐘，刷 2 日券）。由 1 號出口搭乘紅 5 公車（約 35 分鐘，刷 2 日券）至陽明山總站，同站轉乘 108 陽明山遊園公車。</p>
-                  <p class="item-desc"><strong>小油坑地熱（下車走 2 分免爬山）：</strong>近距離觀賞後火山硫磺噴氣孔與陣陣白煙地熱，景觀震撼且不用爬陡坡。</p>
-                  <p class="item-desc"><strong>冷水坑足湯（免爬坡最省體力）：</strong>享受免費公共溫泉泡腳池（12 月微涼泡腳超級暖和舒暢），順訪牛奶湖觀景台與菁山吊橋。</p>
-                  <p class="nearby-note">附近溫泉：陽明山中國麗緻大飯店（白磺泉湯屋）、行義路溫泉區皇池／川湯（下山順路，雙人湯屋）。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">搭 Uber 上陽明山</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>退房寄放行李於拾光行旅</li>
+                    <li>直接叫 Uber 上山（用 300 元券）</li>
+                    <li>搭紅5 / 小15 / 小15區串聯景點</li>
+                    <li>遊擎天岡、冷水坑、小油坑</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>行李與上山策略：</strong>退房後直接將行李免費寄放在「拾光行旅」，四人輕裝直接叫 Uber 上陽明山（使用 300 元折抵券），省去捷運轉公車排隊奔波。</p>
+                    <p class="item-desc"><strong>山上移動與景點：</strong>利用紅 5、小 15、小 15 區公車（刷悠遊卡）串聯：<strong>擎天岡</strong>（遼闊平緩大草原）、<strong>冷水坑</strong>（免費公共溫泉泡腳池＋牛奶湖與菁山吊橋）、<strong>小油坑</strong>（下車走 2 分免爬山看震撼火山硫磺白煙）。</p>
+                    <p class="nearby-note">附近溫泉參考：陽明山中國麗緻大飯店（白磺泉湯屋）、行義路溫泉區皇池／川湯（下山順路）。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 3 Slot 2: 12:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">12:30</div>
+                <div class="time-col">午餐</div>
                 <div class="content-col">
-                  <h4 class="item-title">大稻埕慈聖宮美食與老字號名產採買</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>搭乘紅 5 公車下山至劍潭站，轉捷運回「大橋頭站」領取寄放的行李。</p>
-                  <p class="item-desc"><strong>慈聖宮美食：</strong>大稻埕商圈步行 5 分鐘，在大榕樹下品嚐葉家肉粥、許仔豬腳麵線、原汁排骨湯，滿滿台灣老台北廟口情懷。</p>
-                  <p class="item-desc"><strong>加福奇士蛋糕專門店（延平北路二段 72 號）：</strong>金黃酥脆酥皮包裹鹹甜鬆軟蛋糕，熱騰騰出爐香濃誘人，大稻埕老字號必買台式名產伴手禮。</p>
-                  <p class="item-desc"><strong>迪化街散步伴手禮：</strong>合興壹玖肆柒手作鬆糕、妙口四神湯肉包、傳統南北貨與茶葉，送禮自用皆宜。</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">陽明山餐廳</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li><strong>異國：</strong>想 陽明山、豆留森林</li>
+                    <li><strong>台式：</strong>青菜園、松竹園</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>異國料理（美軍宿舍群）：</strong>想 陽明山（義式排餐、落羽松庭園）；豆留森林（竹林日式老宅早午餐與精品咖啡）。</p>
+                    <p class="item-desc"><strong>台式料理（山產土雞）：</strong>青菜園（竹子湖必吃白斬雞與地瓜湯）；松竹園（米其林必比登黃金脆皮雞）。</p>
+                    <p class="item-desc"><strong>貼心提醒：</strong>熱門餐廳平日中午也容易排隊，建議前一晚或早上先電話確認候位與公休狀況。</p>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Day 3 Slot 3: 15:30 -->
-            <article class="schedule-card">
+            <article class="schedule-card expandable-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleScheduleCard(this, event)" onkeydown="handleScheduleCardKey(this, event)">
               <div class="schedule-grid">
-                <div class="time-col">15:30</div>
+                <div class="time-col">下午 – 晚上</div>
                 <div class="content-col">
-                  <h4 class="item-title">台北車站搭乘台鐵返抵高雄新左營車站</h4>
-                  <p class="item-desc"><strong>乘車動線：</strong>大橋頭站搭乘捷運約 10 分鐘抵達「台北車站」，持事先以 Taiwan PASS 劃好座位的車票進站乘車。</p>
-                  <p class="item-desc"><strong>建議班次：</strong>預訂週五下午 EMU3000 新自強號或普悠瑪南下直達車（車程約 4～4.5 小時），約 19:30～21:00 順利返抵新左營，圓滿完成 3 天豐富山海行！</p>
+                  <div class="item-title-row">
+                    <h4 class="item-title">下山取行李 ➔ 返程高雄</h4>
+                    <span class="expand-pill"><span class="expand-label">詳細</span><span class="expand-chevron">▾</span></span>
+                  </div>
+                  <ul class="schedule-list">
+                    <li>下山回大橋頭站取行李 ➔ 台北車站</li>
+                    <li><strong>18:13</strong> 搭自強(3000) 145 次（海線）</li>
+                    <li><strong>22:45</strong> 抵岡山 ➔ <strong>22:56</strong> 抵新左營</li>
+                  </ul>
+                  <div class="slot-detail">
+                    <p class="item-desc"><strong>下山與伴手禮：</strong>下午搭公車轉捷運或叫 Uber 回大橋頭站取行李；若時間充裕可順路採買大稻埕老字號「加福奇士蛋糕專門店」（延平北路二段 72 號，酥皮起酥蛋糕）或逛迪化街。</p>
+                    <p class="item-desc"><strong>返程精確班次：</strong>大橋頭站搭捷運約 10 分至台北車站，持事先劃好座位的車票統一搭乘自強(3000) 145 次（海線）：<strong>18:13 臺北出發 ➔ 22:45 抵達岡山 ➔ 22:56 抵達新左營</strong>。</p>
+                  </div>
                 </div>
               </div>
             </article>
@@ -4676,432 +5741,320 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       </section>
     </div>
 
-    <div id="pane-map" class="tab-pane space-y-5">
+    <div id="pane-map" class="tab-pane space-y-4">
       
-      <!-- Top Strip -->
-      <div class="p-4 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2] flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-md bg-[#B84A1A] text-white text-sm font-bold font-mono">GPS & MAPS</span>
-          <strong class="text-base text-ink">北台灣山海地圖 ＆ 即時定位導航</strong>
-        </div>
-        <span class="text-xs text-muted">方案一完整動線（瑞芳山城＋北海岸＋台北大同）</span>
+      <!-- 地圖頁內部分段切換：路線＆導航 / 公車動態 / 備案路線 -->
+      <div class="map-subnav" role="tablist" aria-label="地圖與備案功能切換">
+        <button type="button" class="map-subtab-btn active" data-map-subtab="nav" onclick="switchMapSubTab('nav')">路線＆導航</button>
+        <button type="button" class="map-subtab-btn" data-map-subtab="bus" onclick="switchMapSubTab('bus')">公車動態</button>
+        <button type="button" class="map-subtab-btn" data-map-subtab="backups" onclick="switchMapSubTab('backups')">備案路線</button>
       </div>
 
-      <!-- Real-Time GPS Geolocation Card -->
-      <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- SUB-PANE 1: 路線＆導航 -->
+      <div id="map-sub-nav" class="map-subpane active space-y-4">
+        
+        <!-- 精簡 GPS 定位列 -->
+        <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <strong class="text-sm sm:text-base text-ink block">手機即時 GPS 定位</strong>
+              <span class="text-xs text-muted">一鍵算距離並開啟 Google Maps 導航</span>
+            </div>
+            <button type="button" onclick="locateMe()" class="btn-spring px-3.5 py-2 rounded-xl bg-[#B84A1A] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm hover:bg-[#963810] flex-shrink-0">
+              <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+              <span>定位我</span>
+            </button>
+          </div>
+          <div id="geo-status"></div>
+          <div id="geo-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </article>
+
+        <!-- 北台灣互動路線圖 -->
+        <article class="p-4 sm:p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="station-title text-lg text-ink">北台灣三日路線圖</h3>
+              <p class="text-xs text-muted">點選站點或路線查看車程與行李</p>
+            </div>
+            <div class="day-filter-row flex items-center gap-1.5 flex-wrap" role="group" aria-label="天數篩選">
+              <button type="button" class="lumi-chip is-active" data-day="all" aria-pressed="true">全部</button>
+              <button type="button" class="lumi-chip" data-day="1" aria-pressed="false">Day 1</button>
+              <button type="button" class="lumi-chip" data-day="2" aria-pressed="false">Day 2</button>
+              <button type="button" class="lumi-chip" data-day="3" aria-pressed="false">Day 3</button>
+            </div>
+          </div>
+
+          <div class="widget-viewport rounded-xl overflow-hidden border border-borderClr bg-[#FAF6F0]">
+            <div class="viewport-inner" id="map-zone" style="min-height: 320px;">
+              <div id="map-fallback" class="map-fallback lumi-body-m text-center py-12 text-muted">
+                正在載入北台灣路線地圖...
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-panel p-3.5 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2]" id="detail-panel" aria-live="polite">
+            <div class="detail-header flex items-center justify-between gap-2 mb-1.5">
+              <div class="detail-title-wrap flex items-center gap-2">
+                <span class="detail-badge text-xs px-2 py-0.5 rounded bg-[#B84A1A] text-white font-bold" id="detail-badge">轉乘點</span>
+                <h4 class="text-sm sm:text-base font-bold text-ink" id="detail-title">基隆車站</h4>
+              </div>
+              <span class="text-xs text-muted" id="detail-hint">點圓點看詳情</span>
+            </div>
+            <p class="text-xs sm:text-sm text-ink detail-note mb-2" id="detail-note">Day 2 寄放行李轉乘站，往返野柳、金山最省力。</p>
+            <div class="detail-meta-grid grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs" id="detail-meta-grid">
+              <div class="detail-meta-cell p-2 rounded bg-[#FFFFFF] border border-[#E6DDD2]">
+                <span class="text-muted block text-[11px]">交通方式</span>
+                <strong class="text-ink" id="meta-mode">台鐵區間車（約 35 分）</strong>
+              </div>
+              <div class="detail-meta-cell p-2 rounded bg-[#FFFFFF] border border-[#E6DDD2]">
+                <span class="text-muted block text-[11px]">票券／折抵</span>
+                <strong class="text-ink" id="meta-pass">台鐵 3 日周遊券</strong>
+              </div>
+              <div class="detail-meta-cell p-2 rounded bg-[#FFFFFF] border border-[#E6DDD2]">
+                <span class="text-muted block text-[11px]">行李處理</span>
+                <strong class="text-ink" id="meta-luggage">寄放基隆車站</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 精選重點地標一鍵導航（精簡版） -->
+        <article class="p-4 sm:p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-4">
           <div>
-            <span class="pill-capsule-b font-bold">手機即時 GPS 定位</span>
-            <h3 class="station-title text-xl text-ink mt-2">即時推算各站距離 ＆ 快速導航</h3>
-            <p class="text-xs sm:text-sm text-muted mt-0.5">點擊右側按鈕，手機即可自動計算您與九份、野柳、金山各景點的距離！</p>
+            <h3 class="station-title text-lg text-ink">重點地標一鍵導航</h3>
+            <p class="text-xs text-muted">美食導航已整理至上方「美食」頁</p>
           </div>
-          <button type="button" onclick="locateMe()" class="btn-spring px-5 py-3 rounded-xl bg-[#B84A1A] text-white text-sm sm:text-base font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-[#963810] flex-shrink-0">
-            <i data-lucide="crosshair" class="w-4 h-4"></i>
-            <span>定位我目前位置</span>
-          </button>
-        </div>
 
-        <!-- Geolocation Status Display Box -->
-        <div id="geo-status" class="pt-2">
-          <div class="p-3 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2] text-xs sm:text-sm text-muted">
-            尚未取得定位。點擊上方「定位我目前位置」按鈕，立即幫您推算最近的景點與導航路徑！
-          </div>
-        </div>
-
-        <!-- Sorted Nearby Results (Populated dynamically) -->
-        <div id="geo-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
-      </article>
-
-      <!-- YunBus Real-Time Bus ETA & Route Quick Links Card -->
-      <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="pill-capsule-b font-bold">雲端公車 即時動態</span>
-            <h3 class="station-title text-xl text-ink mt-2">公車到站時間 ＆ 行程必搭路線</h3>
-            <p class="text-xs sm:text-sm text-muted mt-0.5">免下載 APP！點擊一鍵查詢台北與新北公車即時到站預估時間（ETA）與班次</p>
-          </div>
-          <a href="https://yunbus.tw/lite/search.php?city=Taipei" target="_blank" rel="noopener noreferrer" class="btn-spring px-5 py-3 rounded-xl bg-[#B84A1A] text-white text-sm sm:text-base font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-[#963810] flex-shrink-0">
-            <i data-lucide="bus" class="w-4 h-4"></i>
-            <span>開啟台北雲端公車搜尋 ↗</span>
-          </a>
-        </div>
-
-        <!-- Quick Route Search Input Box -->
-        <form onsubmit="openYunBusRoute(event)" class="p-3 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <div class="relative flex-1">
-            <input type="text" id="busRouteInput" placeholder="輸入其他公車號碼（例如：788、965、790、紅5）" class="w-full px-3.5 py-2.5 rounded-xl border border-borderClr bg-paper text-ink text-sm focus:outline-none focus:border-[#B84A1A]">
-          </div>
-          <button type="submit" class="btn-spring px-4 py-2.5 rounded-xl bg-[#B84A1A] text-white text-sm font-bold flex items-center justify-center gap-1.5 shadow-2xs hover:bg-[#963810]">
-            <i data-lucide="search" class="w-4 h-4"></i>
-            <span>查詢即時動態</span>
-          </button>
-        </form>
-
-        <!-- Needed Routes Grid by Day -->
-        <div class="space-y-3 pt-1">
-          <!-- Day 1 Routes -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#963810] uppercase tracking-wider">DAY 1 ｜ 瑞芳・九份山城路線</span>
-              <span class="text-[11px] text-muted">台鐵周遊券 / 悠遊卡</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <a href="https://yunbus.tw/lite/route.php?id=788" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">788 公車</span>
-                    <strong class="text-sm">基隆 ⇄ 瑞芳 ⇄ 九份 ⇄ 金瓜石</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">瑞芳站前 ⇄ 勸濟堂報時山 ⇄ 九份老街（班次密集約 15 分）</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">看動態 ↗</span>
+          <div class="space-y-2">
+            <p class="food-group-title">DAY 1｜瑞芳・金瓜石・九份</p>
+            <div class="food-grid">
+              <a href="https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E8%8A%B3%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">瑞芳火車站</span><span class="food-tag">11:38 抵達</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
-              <a href="https://yunbus.tw/lite/route.php?id=965" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">965 快速公車</span>
-                    <strong class="text-sm">板橋/北車 ⇄ 瑞芳 ⇄ 九份 ⇄ 金瓜石</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">走快速道路，瑞芳往返九份老街直達替代首選</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">看動態 ↗</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E7%91%9E%E8%8A%B3%E5%8D%80%E4%BA%95%E4%B8%8A%E5%A4%A9%E8%8A%B1" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">井上天花民宿</span><span class="food-tag">過藍色瑞峰橋約 5 分</span></div>
+                <span class="food-map-btn">導航 ↗</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%A0%B1%E6%99%82%E5%B1%B1%E6%AD%A5%E9%81%93" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">報時山棧道</span><span class="food-tag">金瓜石海景步道</span></div>
+                <span class="food-map-btn">導航 ↗</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E7%A5%88%E5%A0%82%E8%80%81%E8%A1%97" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">祈堂老街</span><span class="food-tag">彩虹階梯、舊礦城</span></div>
+                <span class="food-map-btn">導航 ↗</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%BB%BD%E8%80%81%E8%A1%97" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">九份老街</span><span class="food-tag">黃昏點燈夜景</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
             </div>
           </div>
 
-          <!-- Day 2 Routes -->
-          <div class="space-y-1.5 pt-2 border-t border-dotted border-borderClr/70">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#963810] uppercase tracking-wider">DAY 2 ｜ 北海岸・野柳・金山路線</span>
-              <span class="text-[11px] text-muted">北北基 2 日券 / 公路客運</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <a href="https://yunbus.tw/lite/route.php?id=790" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">790 公車</span>
-                    <strong class="text-sm">基隆轉運站 ⇄ 野柳 ⇄ 金山</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">基隆往野柳地質公園必搭（含在 2 日券內）</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">看動態 ↗</span>
+          <div class="space-y-2 pt-3 border-t border-dotted border-borderClr/70">
+            <p class="food-group-title">DAY 2｜基隆・野柳・金山・大同</p>
+            <div class="food-grid">
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E9%9A%86%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">基隆車站</span><span class="food-tag">寄放行李／轉運站</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
-              <a href="https://yunbus.tw/lite/route.php?id=862" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">862 公車</span>
-                    <strong class="text-sm">基隆 ⇄ 野柳 ⇄ 金山 ⇄ 淡水</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">濱海公路幹線，野柳接駁至金山老街（含在 2 日券內）</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">看動態 ↗</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E6%9F%B3%E5%9C%B0%E8%B3%AA%E5%85%AC%E5%9C%92" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">野柳地質公園</span><span class="food-tag">女王頭奇岩</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
-              <a href="https://yunbus.tw/lite/route.php?id=716" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">716 台灣好行</span>
-                    <strong class="text-sm">皇冠北海岸線</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">串連野柳地質公園與金山老街（含在 2 日券內）</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">看動態 ↗</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%B1%B1%E8%80%81%E8%A1%97" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">金山老街</span><span class="food-tag">午餐美食聚落</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
-              <a href="https://yunbus.tw/lite/route.php?id=1815" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">國光客運 1815</span>
-                    <strong class="text-sm">金山 ⇄ 野柳 ⇄ 台北車站</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">金山老街吃完鴨肉直接上車，約 75 分直達台北（刷悠遊卡）</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">看動態 ↗</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%90%8C%E5%8D%80%E9%87%8D%E6%85%B6%E5%8C%97%E8%B7%AF%E4%B8%89%E6%AE%B5%E6%8B%BE%E5%85%89%E8%A1%8C%E6%97%85" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">拾光行旅</span><span class="food-tag">大橋頭站 1A 出口</span></div>
+                <span class="food-map-btn">導航 ↗</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%A8%BB%E5%9F%95%E7%A2%BC%E9%A0%AD%E8%B2%A8%E6%AB%83%E5%B8%82%E9%9B%86" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">大稻埕碼頭</span><span class="food-tag">傍晚夕陽貨櫃市集</span></div>
+                <span class="food-map-btn">導航 ↗</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%BB%B6%E4%B8%89%E8%A7%80%E5%85%89%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">延三夜市</span><span class="food-tag">拾光行旅正對面</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
             </div>
           </div>
 
-          <!-- Day 3 Routes -->
-          <div class="space-y-1.5 pt-2 border-t border-dotted border-borderClr/70">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#963810] uppercase tracking-wider">DAY 3 ｜ 陽明山國家公園路線</span>
-              <span class="text-[11px] text-muted">北北基 2 日券全涵蓋</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <a href="https://yunbus.tw/lite/route.php?id=紅5" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">紅 5 公車</span>
-                    <strong class="text-sm">劍潭 ⇄ 陽明山</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">劍潭站 1 號出口直達總站</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">動態 ↗</span>
+          <div class="space-y-2 pt-3 border-t border-dotted border-borderClr/70">
+            <p class="food-group-title">DAY 3｜陽明山・台北車站</p>
+            <div class="food-grid">
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%99%BD%E6%98%8E%E5%B1%B1%E6%93%8E%E5%A4%A9%E5%B4%97" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">擎天崗草原</span><span class="food-tag">小15 / 小15區</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
-              <a href="https://yunbus.tw/lite/route.php?id=108" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">108 遊園車</span>
-                    <strong class="text-sm">陽明山環狀線</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">小油坑白煙、冷水坑泡腳池</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">動態 ↗</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%86%B7%E6%B0%B4%E5%9D%91%E6%BA%AB%E6%B3%89%E6%B3%A1%E8%85%B3%E6%B1%A0" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">冷水坑泡腳池</span><span class="food-tag">免費公共溫泉足湯</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
-              <a href="https://yunbus.tw/lite/route.php?id=260" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="transit-badge">260 公車</span>
-                    <strong class="text-sm">北車/士林 ⇄ 陽明山</strong>
-                  </div>
-                  <span class="text-[11px] text-muted group-hover:text-white/80 block mt-1">紅 5 替代路線，班次頻繁</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold flex-shrink-0 ml-2">動態 ↗</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%B2%B9%E5%9D%91%E9%81%8A%E6%86%A9%E5%8D%80" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">小油坑地熱</span><span class="food-tag">火山硫磺噴氣孔</span></div>
+                <span class="food-map-btn">導航 ↗</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener noreferrer" class="food-item">
+                <div><span class="food-name">台北車站</span><span class="food-tag">18:13 自強 145 次返程</span></div>
+                <span class="food-map-btn">導航 ↗</span>
               </a>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
 
-      <!-- Google Maps Quick Direct Navigation Links (All Stations) -->
-      <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-4">
-        <div>
-          <span class="pill-capsule-a font-bold">Google Maps 直連導航</span>
-          <h3 class="station-title text-xl text-ink mt-2">全行程重點地標一鍵開啟地圖</h3>
-          <p class="text-xs sm:text-sm text-muted mt-0.5">點擊直接跳轉 Google Maps APP 或網頁版，老花大字方便點擊</p>
-        </div>
-
-        <!-- Day 1 Maps -->
-        <div class="space-y-2 pt-2 border-t border-dotted border-borderClr/70">
-          <span class="text-xs font-bold text-[#963810] uppercase tracking-wider block">DAY 1 ｜ 瑞芳・金瓜石・九份</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=瑞芳車站" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">瑞芳火車站 ＆ 美食廣場</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">台鐵下車放行李點、胡椒餅龍鳳腿</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=新北市瑞芳區井上天花" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">瑞芳民宿「井上天花」</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">西出口左轉過藍色瑞峰橋近OK超商（步行3~5分，接待10:00~15:00/無門禁/僅收現金或轉帳）</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=報時山步道" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">金瓜石報時山海景棧道</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">全台最短海景步道、360度陰陽海</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=祈堂老街彩虹階梯" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">祈堂老街 ＆ 彩虹階梯</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">避開人潮舊礦山、彩色石階拍照</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=九份老街" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group sm:col-span-2">
-              <div>
-                <strong class="text-sm block">九份老街（豎崎路紅燈籠／阿柑姨芋圓）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">阿妹茶樓夜景、昇平戲院、阿蘭草仔粿</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
+      <!-- SUB-PANE 2: 公車即時動態 -->
+      <div id="map-sub-bus" class="map-subpane space-y-4">
+        <article class="p-4 sm:p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="station-title text-lg text-ink">雲端公車即時到站</h3>
+              <p class="text-xs text-muted">免裝 APP，點擊查看即時 ETA</p>
+            </div>
+            <a href="https://yunbus.tw/lite/search.php?city=Taipei" target="_blank" rel="noopener noreferrer" class="food-map-btn px-3 py-1.5">全部路線 ↗</a>
           </div>
-        </div>
 
-        <!-- Day 2 Maps -->
-        <div class="space-y-2 pt-3 border-t border-dotted border-borderClr/70">
-          <span class="text-xs font-bold text-[#963810] uppercase tracking-wider block">DAY 2 ｜ 基隆・野柳・金山・大同</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=基隆轉運站" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">基隆轉運站（公車轉運點）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">788 轉 790 / 862 前往野柳</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=野柳地質公園" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">野柳地質公園（遊客中心寄物）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">女王頭、俏皮公主、豆腐岩奇景</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=金山老街金包里老街" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">金山老街（金包里廟口鴨肉）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">廟口端鴨肉、阿玉蔴粩、雪豹地瓜冰</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=中山溫泉公園" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">中山溫泉公園（免費泡腳池）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">金山老街步行 3 分鐘，日式木造涼亭足湯</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=舊金山總督溫泉" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">舊金山總督溫泉（個人湯屋／風呂）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">面海景觀湯屋、海底溫泉</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=沐舍溫泉渡假酒店" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">沐舍溫泉渡假酒店（個人湯屋）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">峇里島南洋風情、純淨海底溫泉</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=台北市大同區重慶北路三段拾光行旅" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">台北大同「拾光行旅」民宿</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">捷運大橋頭站 1 號出口走 3 分鐘</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=延三觀光夜市" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">延三夜市必比登小吃</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">民宿正對面！筒仔米糕、施家鮮肉湯圓</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=大稻埕碼頭貨櫃市集" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">大稻埕碼頭貨櫃市集</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">散步 10 分鐘，河岸吹風看淡水河夕陽夜景</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-          </div>
-        </div>
+          <form onsubmit="openYunBusRoute(event)" class="flex gap-2">
+            <input type="text" id="busRouteInput" placeholder="輸入公車號碼（如 788、紅5、小15）" class="flex-1 px-3 py-2 rounded-xl border border-borderClr bg-[#FAF6F0] text-ink text-sm focus:outline-none focus:border-[#B84A1A]">
+            <button type="submit" class="btn-spring px-4 py-2 rounded-xl bg-[#B84A1A] text-white text-sm font-bold flex-shrink-0">查詢</button>
+          </form>
 
-        <!-- Day 3 Maps -->
-        <div class="space-y-2 pt-3 border-t border-dotted border-borderClr/70">
-          <span class="text-xs font-bold text-[#963810] uppercase tracking-wider block">DAY 3 ｜ 陽明山・大稻埕・台北車站</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&query=捷運劍潭站" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">捷運劍潭站（紅 5 搭車處）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">由 1 號出口搭乘紅 5 公車直達陽明山</span>
+          <div class="space-y-3">
+            <div>
+              <p class="food-group-title">DAY 1｜瑞芳・金瓜石・九份</p>
+              <div class="food-grid">
+                <a href="https://yunbus.tw/lite/route.php?id=788" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">788 公車</span><span class="food-tag">瑞芳 ⇄ 九份 ⇄ 金瓜石</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+                <a href="https://yunbus.tw/lite/route.php?id=965" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">965 快速公車</span><span class="food-tag">瑞芳 ⇄ 九份 ⇄ 金瓜石</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
               </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=陽明山小油坑" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">陽明山小油坑地熱噴氣孔</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">下車走 2 分鐘即看震撼火山硫磺白煙</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=冷水坑溫泉泡腳池" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">冷水坑公共溫泉泡腳池</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">免費溫泉泡腳（超溫暖舒服）、牛奶湖</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=陽明山中國麗緻大飯店" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">陽明山中國麗緻大飯店（白磺泉湯屋）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">山嵐景觀白磺泉、精緻個人湯屋</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=皇池溫泉御膳館" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">行義路溫泉區（皇池／川湯）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">下山順路、青磺泉／白磺雙人湯屋、皇池砂鍋粥</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=大稻埕慈聖宮" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">大稻埕（慈聖宮美食）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">榕樹下吃葉家肉粥、許仔豬腳麵線</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=加福奇士蛋糕專門店" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group">
-              <div>
-                <strong class="text-sm block">加福奇士蛋糕專門店（台式伴手禮起酥蛋糕）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">延平北路二段 72 號，必買老字號鹹甜起酥蛋糕伴手禮</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=台北車站" target="_blank" rel="noopener noreferrer" class="p-3 bg-[#FAF6F0] hover:bg-[#B84A1A] hover:text-white rounded-xl border border-[#E6DDD2] flex items-center justify-between text-ink transition-colors group sm:col-span-2">
-              <div>
-                <strong class="text-sm block">台北車站（返程台鐵乘車處）</strong>
-                <span class="text-[11px] text-muted group-hover:text-white/80">搭乘 EMU3000 新自強南下直達高雄新左營</span>
-              </div>
-              <span class="text-xs px-2 py-1 rounded bg-paper group-hover:bg-white/20 font-bold">導航 ↗</span>
-            </a>
-          </div>
-        </div>
-      </article>
+            </div>
 
-      <!-- Northern Taiwan Clean Interactive Map (Plan 1 Only) -->
-      <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="pill-capsule-a font-bold">北台灣山海動線圖</span>
-            <h3 class="station-title text-xl text-ink mt-2">北台灣三日遊路線圖（純方案一）</h3>
-            <p class="text-xs text-muted">點擊站點或路線可檢視班距、車程與行李策略</p>
-          </div>
-          <!-- 天數篩選 -->
-          <div class="day-filter-row flex items-center gap-1.5 flex-wrap" role="group" aria-label="天數篩選">
-            <button type="button" class="lumi-chip is-active" data-day="all" aria-pressed="true">全部 3 天</button>
-            <button type="button" class="lumi-chip" data-day="1" aria-pressed="false">Day 1 山城</button>
-            <button type="button" class="lumi-chip" data-day="2" aria-pressed="false">Day 2 北海岸</button>
-            <button type="button" class="lumi-chip" data-day="3" aria-pressed="false">Day 3 陽明山</button>
-          </div>
-        </div>
+            <div class="pt-3 border-t border-dotted border-borderClr/70">
+              <p class="food-group-title">DAY 2｜基隆・野柳・金山</p>
+              <div class="food-grid">
+                <a href="https://yunbus.tw/lite/route.php?id=790" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">790 公車</span><span class="food-tag">基隆 ⇄ 野柳 ⇄ 金山</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+                <a href="https://yunbus.tw/lite/route.php?id=862" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">862 公車</span><span class="food-tag">基隆 ⇄ 野柳 ⇄ 金山</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+                <a href="https://yunbus.tw/lite/route.php?id=1815" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">國光 1815</span><span class="food-tag">野柳 ⇄ 金山老街</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+              </div>
+            </div>
 
-        <!-- Map Viewport -->
-        <div class="widget-viewport rounded-xl overflow-hidden border border-borderClr bg-[#FAF6F0]">
-          <div class="viewport-inner" id="map-zone" style="min-height: 380px;">
-            <div id="map-fallback" class="map-fallback lumi-body-m text-center py-12 text-muted">
-              正在載入北台灣路線地圖...
+            <div class="pt-3 border-t border-dotted border-borderClr/70">
+              <p class="food-group-title">DAY 3｜陽明山區公車</p>
+              <div class="food-grid">
+                <a href="https://yunbus.tw/lite/route.php?id=紅5" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">紅 5 公車</span><span class="food-tag">劍潭 ⇄ 陽明山總站</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+                <a href="https://yunbus.tw/lite/route.php?id=小15" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">小 15 公車</span><span class="food-tag">串聯擎天崗・冷水坑</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+                <a href="https://yunbus.tw/lite/route.php?id=小15區" target="_blank" rel="noopener noreferrer" class="food-item">
+                  <div><span class="food-name">小 15 區間車</span><span class="food-tag">陽明山區加密接駁</span></div>
+                  <span class="food-map-btn">動態 ↗</span>
+                </a>
+              </div>
             </div>
           </div>
+        </article>
+      </div>
+
+      <!-- SUB-PANE 3: 備案路線庫（收納於地圖頁內） -->
+      <div id="map-sub-backups" class="map-subpane space-y-3">
+        <div class="p-3.5 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2] flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-md bg-[#B84A1A] text-white text-xs font-bold font-mono">備案路線</span>
+          <span class="text-xs text-muted">遇雨或體力調整時彈性切換</span>
         </div>
 
-        <!-- Station Details Panel -->
-        <div class="detail-panel p-4 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2]" id="detail-panel" aria-live="polite">
-          <div class="detail-header flex items-center justify-between gap-2 mb-2">
-            <div class="detail-title-wrap flex items-center gap-2">
-              <span class="detail-badge text-xs px-2 py-0.5 rounded bg-[#B84A1A] text-white font-bold" id="detail-badge">推薦中繼站</span>
-              <h4 class="text-base font-bold text-ink" id="detail-title">金山老街</h4>
-            </div>
-            <span class="text-xs text-muted" id="detail-hint">點選地圖圓點檢視車程</span>
-          </div>
-          <p class="text-xs sm:text-sm text-ink detail-note mb-2" id="detail-note">北海岸中繼點：品嚐廟口鴨肉後，搭 1815 客運直進台北。</p>
-          <div class="detail-meta-grid grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs" id="detail-meta-grid">
-            <div class="detail-meta-cell p-2 rounded bg-[#FFFFFF] border border-[#E6DDD2]">
-              <span class="text-muted block text-[11px]">交通方式與車程</span>
-              <strong class="text-ink" id="meta-mode">國光客運 1815（約 75 分）</strong>
-            </div>
-            <div class="detail-meta-cell p-2 rounded bg-[#FFFFFF] border border-[#E6DDD2]">
-              <span class="text-muted block text-[11px]">票券涵蓋</span>
-              <strong class="text-ink" id="meta-pass">公路客運另刷悠遊卡約 $125</strong>
-            </div>
-            <div class="detail-meta-cell p-2 rounded bg-[#FFFFFF] border border-[#E6DDD2]">
-              <span class="text-muted block text-[11px]">行李處理</span>
-              <strong class="text-ink" id="meta-luggage">入住放大同拾光行旅</strong>
-            </div>
-          </div>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5">
+            <span class="pill-capsule-b font-bold">Day 1 備案 1A</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">平溪線鐵道慢遊</h4>
+            <ul class="schedule-list">
+              <li>持台鐵周遊券免費搭平溪線</li>
+              <li>逛猴硐貓村或十分老街瀑布</li>
+              <li>傍晚再回九份看夜景</li>
+            </ul>
+          </article>
 
-      </article>
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5">
+            <span class="pill-capsule-b font-bold">Day 1 備案 1B</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">九份茶樓放空慢旅</h4>
+            <ul class="schedule-list">
+              <li>金瓜石風雨大時直上九份</li>
+              <li>選阿妹茶樓或九份茶坊泡茶</li>
+              <li>室內賞山海雲霧夜景</li>
+            </ul>
+          </article>
+
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5">
+            <span class="pill-capsule-b font-bold">Day 2 備案 2A</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">基隆仁愛市場 & 基隆塔</h4>
+            <ul class="schedule-list">
+              <li>北海岸風大時留基隆市區</li>
+              <li>吃仁愛市場海鮮、逛基隆塔</li>
+              <li>搭台鐵區間車直達台北</li>
+            </ul>
+          </article>
+
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5">
+            <span class="pill-capsule-b font-bold">Day 2 備案 2B</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">金山溫泉湯屋舒壓</h4>
+            <ul class="schedule-list">
+              <li>金山老街午餐後泡硫磺湯屋</li>
+              <li>驅寒放鬆後再返基隆取行李</li>
+            </ul>
+          </article>
+
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5">
+            <span class="pill-capsule-b font-bold">Day 3 備案 3A</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">北投地熱谷溫泉慢旅</h4>
+            <ul class="schedule-list">
+              <li>搭捷運紅線至新北投站</li>
+              <li>逛地熱谷、北投圖書館與市場</li>
+            </ul>
+          </article>
+
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5">
+            <span class="pill-capsule-b font-bold">Day 3 備案 3B</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">大稻埕 & 赤峰街巡禮</h4>
+            <ul class="schedule-list">
+              <li>慈聖宮美食＋加福起酥蛋糕</li>
+              <li>逛迪化街與中山赤峰街小店</li>
+              <li>離台北車站近，返程無壓力</li>
+            </ul>
+          </article>
+
+          <article class="p-4 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-1.5 sm:col-span-2">
+            <span class="pill-capsule-b font-bold">Day 3 備案 3C</span>
+            <h4 class="item-title" style="margin-bottom: 4px !important;">淡水金色水岸散步</h4>
+            <ul class="schedule-list">
+              <li>捷運紅線直達淡水老街</li>
+              <li>河畔散步吃阿給、魚丸湯</li>
+            </ul>
+          </article>
+        </div>
+      </div>
 
     </div>
 
-    <!-- ================= TAB PANE 5: 費用分攤與核銷 ================= -->
+    <!-- ================= TAB PANE: 費用分攤與核銷 ================= -->
     <div id="pane-cost" class="tab-pane space-y-4">
       
       <!-- Cost Hero Summary -->
@@ -5109,19 +6062,19 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="px-2.5 py-1 rounded-md bg-[#B84A1A] text-white text-sm font-bold font-mono">4 人同行 • 四人房</span>
-            <h3 class="station-title text-ink mt-2">交通 ＋ 兩晚住宿 費用分攤試算</h3>
-            <p class="text-sm text-muted mt-1">兩晚國旅平日補助 ＋ Taiwan PASS 住宿券折滿 $4,600</p>
+            <h3 class="station-title text-ink mt-2">交通 ＋ 兩晚住宿 費用試算</h3>
+            <p class="text-sm text-muted mt-1">國旅平日補助 ＋ PASS 住宿券折滿 $4,600</p>
           </div>
           <div class="p-3.5 bg-[#FFFFFF] rounded-xl border border-[#E6DDD2] text-right min-w-[200px]">
             <span class="text-xs text-muted block">套票＋兩晚住宿 每人應付</span>
             <strong class="text-2xl sm:text-3xl font-black text-[#963810] font-mono">$2,240</strong>
-            <span class="text-[11px] text-muted block mt-0.5">4 人總計 $8,961（加自費客運實付約 $2,410～$2,440）</span>
+            <span class="text-[11px] text-muted block mt-0.5">4 人總計 $8,961（另含 Uber $300 × 4 張）</span>
           </div>
         </div>
       </div>
 
-      <!-- Cost Table (Clean, Big Font, No Clutter) -->
-      <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm">
+      <!-- Cost Table -->
+      <article class="p-4 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm">
         <div class="overflow-x-auto">
           <table class="ticket-table text-sm">
             <thead>
@@ -5129,159 +6082,73 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
                 <th class="w-2/5">項目</th>
                 <th class="text-right w-1/5">4人總額</th>
                 <th class="text-right w-1/5">每人分攤</th>
-                <th class="w-1/5">計算與備註</th>
+                <th class="w-1/5">備註</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-borderClr/60">
               <tr>
-                <td><strong>交通套票（Taiwan PASS 台鐵版）</strong></td>
+                <td><strong>Taiwan PASS 台鐵版</strong></td>
                 <td class="text-right font-mono">$7,500</td>
                 <td class="text-right font-mono font-bold text-ink">$1,875</td>
-                <td class="text-xs text-muted">$1,875 × 4人（含台鐵 3 日券 ＋ 北北基 2 日券）</td>
+                <td class="text-xs text-muted">含台鐵 3 日周遊券（12/9～12/11）</td>
+              </tr>
+              <tr>
+                <td><strong>Uber 乘車金折抵券</strong></td>
+                <td class="text-right font-mono text-emerald-700 font-bold">-$1,200</td>
+                <td class="text-right font-mono text-emerald-700 font-bold">折抵用</td>
+                <td class="text-xs text-muted">300 元 × 4 張，單趟最高折 $300</td>
               </tr>
               <tr>
                 <td><strong>第一晚：瑞芳「井上天花」</strong></td>
                 <td class="text-right font-mono text-emerald-700 font-bold">$500</td>
                 <td class="text-right font-mono text-emerald-700 font-bold text-base">$125</td>
-                <td class="text-xs text-muted">原價$2,800，折抵$2,300（補助$800＋PASS券$1,500）＝ 實付$500。訂金已付$840，現場結算尾款與補助折抵</td>
+                <td class="text-xs text-muted">原價 $2,800 折 $2,300（已付訂金 $840，尾款限現金／轉帳）</td>
               </tr>
               <tr>
-                <td><strong>第二晚：台北大同「拾光行旅」</strong></td>
+                <td><strong>第二晚：大同「拾光行旅」</strong></td>
                 <td class="text-right font-mono text-ink font-bold">$961</td>
                 <td class="text-right font-mono text-ink font-bold text-base">$240</td>
-                <td class="text-xs text-muted">原價$3,261，折抵$2,300（旅伴B補助$800＋PASS券$1,500）</td>
+                <td class="text-xs text-muted">原價 $3,261 折 $2,300（旅伴 B 補助＋PASS 券）</td>
               </tr>
               <tr class="bg-[#FDECE2] font-bold">
-                <td class="text-[#963810]">套票＋住宿每人應付</td>
+                <td class="text-[#963810]">套票＋住宿小計</td>
                 <td class="text-right font-mono text-[#963810] text-base">$8,961</td>
                 <td class="text-right font-mono text-[#963810] text-lg font-black">$2,240</td>
-                <td class="text-xs text-[#963810]">4 人分攤每人 $2,240（兩晚折抵共 $4,600）</td>
+                <td class="text-xs text-[#963810]">4 人分攤每人 $2,240</td>
               </tr>
               <tr>
-                <td><strong>自費公車／客運估算</strong></td>
-                <td class="text-right font-mono">約 $680～$800</td>
-                <td class="text-right font-mono font-bold text-ink">約 $170～$200</td>
-                <td class="text-xs text-muted">D1 瑞芳公車 ＋ D2 金山進台北客運另刷卡</td>
-              </tr>
-              <tr class="border-t-2 border-[#E6DDD2] font-bold bg-[#FAF6F0]">
-                <td>預估實付總計（含自費客運）</td>
-                <td class="text-right font-mono text-ink">約 $9,641～$9,761</td>
-                <td class="text-right font-mono text-[#963810] text-lg font-black">約 $2,410～$2,440</td>
-                <td class="text-xs text-muted">不含個人餐飲與野柳門票（全票 $120/人）</td>
+                <td><strong>當地公車／捷運／Uber 差額</strong></td>
+                <td class="text-right font-mono">實支實付</td>
+                <td class="text-right font-mono font-bold text-ink">另刷悠遊卡</td>
+                <td class="text-xs text-muted">不含餐飲與野柳門票（$120/人）</td>
               </tr>
             </tbody>
           </table>
         </div>
       </article>
 
-      <!-- 3 大訂房口訣與票券啟用卡片 -->
+      <!-- 訂房與票券重點 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        
-        <!-- 訂房 3 大口訣 -->
-        <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-3">
-          <span class="pill-capsule-b font-bold">規劃者必備口訣</span>
-          <h4 class="text-lg font-bold text-ink">訂房與補助核銷 3 大重點</h4>
-          <ul class="station-text space-y-2 text-ink">
-            <li>
-              • <strong>1. 分開姓名訂房：</strong>12/9「井上天花」登記<strong>旅伴 A</strong>、12/10「拾光行旅」登記<strong>旅伴 B</strong>。兩館皆須透過官方管道（官網/電話/LINE）下訂，並備註使用「國旅平日補助＋PASS 住宿券」。
-            </li>
-            <li>
-              • <strong>2. 帶身分證正本與備妥現金：</strong>旅伴 A、B 先至觀光署網站完成平日住宿補助登錄，現場入住時皆須攜帶<strong>身分證正本</strong>核銷。<strong>特別注意：井上天花訂金已付 $840，折抵 $2,300 後實付 $500，現場結算尾款/差額僅限現金或轉帳（現場無刷卡與電子支付）</strong>。
-            </li>
-            <li>
-              • <strong>3. 接待時間與行李：</strong>井上天花平日接待時間為 10:00～15:00（提早抵達可先寄行李或提早 check-in，無門禁）；拾光行旅為老宅無電梯，建議帶 20 吋登機箱或軟袋，搬運最省力。
-            </li>
+        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2.5">
+          <span class="pill-capsule-b font-bold">住宿核銷重點</span>
+          <h4 class="text-base font-bold text-ink">訂房與行李 3 提醒</h4>
+          <ul class="schedule-list">
+            <li><strong>分開訂房：</strong>井上天花登記旅伴 A、拾光行旅登記旅伴 B</li>
+            <li><strong>帶身分證正本：</strong>現場核銷平日補助 $800＋PASS 券 $1,500</li>
+            <li class="note-highlight">井上天花尾款限現金／轉帳（無刷卡）</li>
+            <li>拾光行旅 2 樓無電梯，門口按服務鈴專人搬行李</li>
           </ul>
         </article>
 
-        <!-- 票券啟用 3 步驟 -->
-        <article class="p-5 sm:p-6 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-3">
-          <span class="pill-capsule-b font-bold">交通權益攻略</span>
-          <h4 class="text-lg font-bold text-ink">Taiwan PASS 票券啟用時程</h4>
-          <ul class="station-text space-y-2 text-ink">
-            <li>
-              • <strong>1. 台鐵 3 日周遊券（12/9～12/11）：</strong>出發前先在台鐵官網或 APP 劃好 12/9 去程與 12/11 回程座位，出發當天新左營站窗口領取實體票。
-            </li>
-            <li>
-              • <strong>2. 北北基 2 日券（12/10～12/11）：</strong>Day 1 在台北車站順道領取實體卡，<strong>12/10（Day 2）早上搭第一班公車時才刷卡開卡</strong>！
-            </li>
-            <li>
-              • <strong>3. 景區接駁：</strong>依 Taiwan PASS APP 當時項目彈性使用。
-            </li>
+        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2.5">
+          <span class="pill-capsule-b font-bold">雙票券攻略</span>
+          <h4 class="text-base font-bold text-ink">台鐵券 ＋ Uber 券使用規則</h4>
+          <ul class="schedule-list">
+            <li><strong>台鐵 3 日券：</strong>去回程自強號＋瑞芳／基隆／台北區間車</li>
+            <li><strong>Uber $300 × 4：</strong>單趟最高折 $300，共 4 張</li>
+            <li class="note-highlight">優先時機：車程 20 分以上、趕公車、提行李、上陽明山</li>
           </ul>
         </article>
-
-      </div>
-
-    </div>
-
-    <!-- ================= TAB PANE 5: 7 大備案路線庫 ================= -->
-    <div id="pane-backups" class="tab-pane space-y-4">
-      
-      <div class="p-4 bg-[#FAF6F0] rounded-xl border border-[#E6DDD2] flex items-center justify-between">
-        <span class="px-2.5 py-1 rounded-md bg-[#B84A1A] text-white font-bold font-mono">備案路線</span>
-        <span class="text-xs text-muted">依當日狀況彈性切換</span>
-      </div>
-
-      <!-- Backup Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2">
-          <span class="pill-capsule-b font-bold">Day 1 備案 1A</span>
-          <h4 class="station-title text-lg">台鐵平溪線鐵道慢遊</h4>
-          <p class="station-text text-ink">
-            瑞芳放完行李後，持台鐵 PASS 免費搭平溪線逛<strong>猴硐貓村</strong>或<strong>十分老街＆十分瀑布</strong>，傍晚再搭公車回九份喝茶看夜景。
-          </p>
-        </article>
-
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2">
-          <span class="pill-capsule-b font-bold">Day 1 備案 1B</span>
-          <h4 class="station-title text-lg">九份山城茶樓放空慢旅</h4>
-          <p class="station-text text-ink">
-            若金瓜石風雨大，直接搭公車直達九份老街，挑選阿妹茶樓、水心月茶坊或九份茶坊泡茶，靜靜欣賞山海雲霧繚繞。
-          </p>
-        </article>
-
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2">
-          <span class="pill-capsule-b font-bold">Day 2 備案 2A</span>
-          <h4 class="station-title text-lg">基隆仁愛市場室內美食 ＆ 基隆塔</h4>
-          <p class="station-text text-ink">
-            若北海岸海邊風大，瑞芳搭 788 直達基隆轉運站，探訪<strong>仁愛市場二樓手作海鮮</strong>、孝三路美食，順逛基隆塔，下午搭客運直達台北大橋頭。
-          </p>
-        </article>
-
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2">
-          <span class="pill-capsule-b font-bold">Day 2 備案 2B</span>
-          <h4 class="station-title text-lg">金山溫泉湯屋驅寒舒壓</h4>
-          <p class="station-text text-ink">
-            金山老街吃完鴨肉後，造訪金山老街旁溫泉湯屋享受暖呼呼的硫磺泉，舒緩疲勞後直接搭 1815 客運直達台北入住。
-          </p>
-        </article>
-
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2">
-          <span class="pill-capsule-b font-bold">Day 3 備案 3A</span>
-          <h4 class="station-title text-lg">北投地熱谷溫泉慢旅</h4>
-          <p class="station-text text-ink">
-            大橋頭搭捷運紅線直達新北投站，漫步白煙裊裊的地熱谷與綠建築圖書館，前往北投市場吃排隊小吃，午後回民宿取行李。
-          </p>
-        </article>
-
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2">
-          <span class="pill-capsule-b font-bold">Day 3 備案 3B</span>
-          <h4 class="station-title text-lg">大稻埕老宅散步與赤峰街文青巡禮</h4>
-          <p class="station-text text-ink">
-            品嚐慈聖宮美食早午餐、採買台式伴手禮加福起酥蛋糕後，漫訪大稻埕老宅選品店與永樂市場，順逛中山赤峰街獨立文創小店，離台北車站僅一站距離，返程零趕路壓力。
-          </p>
-        </article>
-
-        <article class="p-5 bg-paper rounded-2xl border border-borderClr shadow-sm space-y-2 sm:col-span-2">
-          <span class="pill-capsule-b font-bold">Day 3 備案 3C</span>
-          <h4 class="station-title text-lg">淡水金色水岸老街散步</h4>
-          <p class="station-text text-ink">
-            自民權西路搭捷運紅線直達淡水站（含在 2 日券內），漫步淡水河畔吹海風、品嚐阿給與魚丸湯，午後搭乘捷運返程取行李。
-          </p>
-        </article>
-
       </div>
 
     </div>
@@ -5346,44 +6213,43 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
     }
 
     const LOCATIONS = [
-      { id: 'taipei_main', name: '臺北車站', short: '臺北車站', type: 'hub', lat: 25.0478, lng: 121.5170, note: '台鐵南下返程點，持台鐵 PASS 搭新自強直達高雄', dx: 10, dy: 14, anchor: 'start' },
-      { id: 'lumos', name: '拾光行旅／大橋頭站', short: '拾光行旅', type: 'stay', lat: 25.0630, lng: 121.5130, note: 'Day 2 住宿（近延三夜市與大稻埕，無電梯）', dx: -12, dy: 4, anchor: 'end' },
-      { id: 'jiantan', name: '捷運劍潭站', short: '劍潭站', type: 'hub', lat: 25.0849, lng: 121.5250, note: '轉乘紅 5 公車上陽明山的核心轉運點', dx: 11, dy: 4, anchor: 'start' },
-      { id: 'yangmingshan', name: '陽明山（小油坑／冷水坑）', short: '陽明山', type: 'spot', lat: 25.1650, lng: 121.5470, note: '純戶外自然景觀：小油坑硫磺白煙、冷水坑免費泡腳池', dx: 10, dy: 4, anchor: 'start' },
-      { id: 'jinshan', name: '金山老街', short: '金山老街', type: 'spot', lat: 25.2217, lng: 121.6378, note: '北海岸中繼點：品嚐廟口鴨肉後，搭國光 1815 直進台北', dx: 0, dy: -14, anchor: 'middle' },
-      { id: 'yehliu', name: '野柳地質公園', short: '野柳', type: 'spot', lat: 25.2061, lng: 121.6904, note: '北海岸必訪奇岩（女王頭），遊客中心有置物櫃可寄行李', dx: 10, dy: -6, anchor: 'start' },
-      { id: 'keelung', name: '基隆轉運站', short: '基隆轉運站', type: 'hub', lat: 25.1318, lng: 121.7393, note: '瑞芳往野柳的公車轉乘點（788 轉 790/862）', dx: -10, dy: 14, anchor: 'end' },
-      { id: 'ruifang', name: '井上天花／瑞芳車站', short: '瑞芳（井上天花）', type: 'stay', lat: 25.1089, lng: 121.8062, note: 'Day 1 住宿（出站步行 5 分鐘，免扛行李上山）', dx: -8, dy: 18, anchor: 'end' },
-      { id: 'jiufen', name: '九份老街', short: '九份', type: 'spot', lat: 25.1099, lng: 121.8452, note: '傍晚看山城紅燈籠夜景吃晚餐，距瑞芳公車 15–20 分', dx: 0, dy: -12, anchor: 'middle' },
-      { id: 'jinguashi', name: '金瓜石（報時山棧道）', short: '金瓜石', type: 'spot', lat: 25.1072, lng: 121.8586, note: '純戶外海景：全台最短報時山棧道、祈堂老街彩色階梯', dx: 10, dy: 14, anchor: 'start' }
+      { id: 'taipei_main', name: '臺北車站', short: '臺北車站', type: 'hub', lat: 25.0478, lng: 121.5170, note: '去程轉乘區間 4172；回程 18:13 自強 145 次返高雄', dx: 10, dy: 14, anchor: 'start' },
+      { id: 'lumos', name: '拾光行旅／大橋頭站', short: '拾光行旅', type: 'stay', lat: 25.0630, lng: 121.5130, note: 'Day 2 住宿（1A 出口，門口可按服務鈴搬行李）', dx: -12, dy: 4, anchor: 'end' },
+      { id: 'yangmingshan', name: '陽明山（擎天崗／冷水坑／小油坑）', short: '陽明山', type: 'spot', lat: 25.1650, lng: 121.5470, note: '搭 Uber 用 $300 券直上，山上搭紅5／小15串聯', dx: 10, dy: 4, anchor: 'start' },
+      { id: 'jinshan', name: '金山老街', short: '金山老街', type: 'spot', lat: 25.2217, lng: 121.6378, note: 'Day 2 午餐：大碗螃蟹、朱家卜肉、金包里鴨肉', dx: 0, dy: -14, anchor: 'middle' },
+      { id: 'yehliu', name: '野柳地質公園', short: '野柳', type: 'spot', lat: 25.2061, lng: 121.6904, note: '女王頭海蝕奇岩（門票 $120）', dx: 10, dy: -6, anchor: 'start' },
+      { id: 'keelung', name: '基隆車站', short: '基隆車站', type: 'hub', lat: 25.1318, lng: 121.7393, note: 'Day 2 寄放行李點，往返野柳金山後搭台鐵進台北', dx: -10, dy: 14, anchor: 'end' },
+      { id: 'ruifang', name: '井上天花／瑞芳車站', short: '瑞芳（井上天花）', type: 'stay', lat: 25.1089, lng: 121.8062, note: 'Day 1 住宿（過藍色瑞峰橋約 5 分，無門禁）', dx: -8, dy: 18, anchor: 'end' },
+      { id: 'jiufen', name: '九份老街', short: '九份', type: 'spot', lat: 25.1099, lng: 121.8452, note: '傍晚看山城夜景、吃芋圓草仔粿', dx: 0, dy: -12, anchor: 'middle' },
+      { id: 'jinguashi', name: '金瓜石（報時山／祈堂老街）', short: '金瓜石', type: 'spot', lat: 25.1072, lng: 121.8586, note: '報時山海景棧道、祈堂老街漫步', dx: 10, dy: 14, anchor: 'start' }
     ];
 
     const LOC_MAP = new Map(LOCATIONS.map(d => [d.id, d]));
 
     const DAY1_SHARED = [
-      { id: 'd1-1', day: 1, from: 'taipei_main', to: 'ruifang', mode: '台鐵區間車', duration: '約 45 分', passCovered: '含台鐵 3 日券', luggage: '隨身攜帶' },
+      { id: 'd1-1', day: 1, from: 'taipei_main', to: 'ruifang', mode: '台鐵區間 4172 次', duration: '50 分', passCovered: '台鐵 3 日周遊券', luggage: '隨身攜帶' },
       { id: 'd1-2', day: 1, from: 'ruifang', to: 'jinguashi', mode: '788 / 965 公車', duration: '約 25 分', passCovered: '刷悠遊卡', luggage: '行李放井上天花' },
       { id: 'd1-3', day: 1, from: 'jinguashi', to: 'jiufen', mode: '788 / 965 公車', duration: '約 10 分', passCovered: '刷悠遊卡', luggage: '輕裝遊覽' },
-      { id: 'd1-4', day: 1, from: 'jiufen', to: 'ruifang', mode: '788 / 965 公車', duration: '約 15 分', passCovered: '刷悠遊卡', luggage: '回民宿過夜' }
+      { id: 'd1-4', day: 1, from: 'jiufen', to: 'ruifang', mode: '公車 / Uber', duration: '約 15 分', passCovered: '悠遊卡 / Uber 券', luggage: '回民宿過夜' }
     ];
 
     const PLANS = {
       plan1: {
-        title: '北台灣山海 3 日遊（方案一：瑞芳＋台北大同）',
-        costText: '$2,240（含自費客運實付約 $2,410–$2,440）',
-        shapeText: '大圓圈最順路，金山往南搭 1815 直進台北',
-        luggageText: '住拾光行旅，Day 3 免費寄放民宿',
+        title: '北台灣山海 3 日遊',
+        costText: '每人 $2,240（含台鐵券＋兩晚住宿，另含 Uber $300×4）',
+        shapeText: '台鐵 3 日周遊券 ＋ Uber 乘車金 300 元 × 4 張',
+        luggageText: 'Day 2 寄基隆車站；Day 3 寄拾光行旅',
         activeStays: ['ruifang', 'lumos'],
         segments: [
           ...DAY1_SHARED,
-          { id: 'p1-d2-1', day: 2, from: 'ruifang', to: 'keelung', mode: '788 公車', duration: '約 40 分', passCovered: '含北北基 2 日券', luggage: '隨身攜帶' },
-          { id: 'p1-d2-2', day: 2, from: 'keelung', to: 'yehliu', mode: '790 / 862 公車', duration: '約 35 分', passCovered: '含北北基 2 日券', luggage: '寄野柳遊客中心置物櫃' },
-          { id: 'p1-d2-3', day: 2, from: 'yehliu', to: 'jinshan', mode: '790 / 862 / 716', duration: '約 15 分', passCovered: '含北北基 2 日券', luggage: '隨身攜帶' },
-          { id: 'p1-d2-4', day: 2, from: 'jinshan', to: 'lumos', mode: '1815 直達北車轉捷運（或 1717）', duration: '約 75 分', passCovered: '公路客運另付約 $125', luggage: '入住放拾光行旅' },
-          { id: 'p1-d3-1', day: 3, from: 'lumos', to: 'jiantan', mode: '台北捷運', duration: '約 15 分', passCovered: '含北北基 2 日券', luggage: '行李免費寄拾光行旅' },
-          { id: 'p1-d3-2', day: 3, from: 'jiantan', to: 'yangmingshan', mode: '紅 5 / 260＋108 遊園', duration: '約 35 分', passCovered: '含北北基 2 日券', luggage: '輕裝上山' },
-          { id: 'p1-d3-3', day: 3, from: 'yangmingshan', to: 'lumos', mode: '公車轉捷運下山', duration: '約 50 分', passCovered: '含北北基 2 日券', luggage: '回拾光行旅取行李' },
-          { id: 'p1-d3-4', day: 3, from: 'lumos', to: 'taipei_main', mode: '台北捷運', duration: '約 10 分', passCovered: '含北北基 2 日券', luggage: '搭台鐵南下返程' }
+          { id: 'p1-d2-1', day: 2, from: 'ruifang', to: 'keelung', mode: '台鐵區間車（八堵轉）', duration: '約 35 分', passCovered: '台鐵 3 日周遊券', luggage: '寄放基隆車站' },
+          { id: 'p1-d2-2', day: 2, from: 'keelung', to: 'yehliu', mode: '790 / 862 或 Uber', duration: '約 25 分', passCovered: '悠遊卡 / Uber 券', luggage: '輕裝（行李在基隆）' },
+          { id: 'p1-d2-3', day: 2, from: 'yehliu', to: 'jinshan', mode: '862 / 1815 / 計程車', duration: '約 15 分', passCovered: '悠遊卡 / 計程車', luggage: '輕裝（行李在基隆）' },
+          { id: 'p1-d2-4', day: 2, from: 'jinshan', to: 'keelung', mode: '公車或 Uber 回基隆', duration: '約 30 分', passCovered: '悠遊卡 / Uber 券', luggage: '基隆車站取行李' },
+          { id: 'p1-d2-5', day: 2, from: 'keelung', to: 'lumos', mode: '台鐵至北車轉捷運', duration: '約 55 分', passCovered: '台鐵券＋捷運悠遊卡', luggage: '入住拾光行旅' },
+          { id: 'p1-d3-1', day: 3, from: 'lumos', to: 'yangmingshan', mode: 'Uber 直上陽明山', duration: '約 35 分', passCovered: 'Uber 300 元折抵券', luggage: '免費寄拾光行旅' },
+          { id: 'p1-d3-2', day: 3, from: 'yangmingshan', to: 'lumos', mode: '公車轉捷運 / Uber', duration: '約 45 分', passCovered: '悠遊卡 / Uber 券', luggage: '回拾光行旅取行李' },
+          { id: 'p1-d3-3', day: 3, from: 'lumos', to: 'taipei_main', mode: '台北捷運', duration: '約 10 分', passCovered: '刷悠遊卡', luggage: '18:13 自強 145 返高雄' }
         ]
       }
     };
@@ -5393,26 +6259,18 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
     // ==========================================================================
     const SPOTS_GEO = [
       { name: '瑞芳火車站（井上天花）', lat: 25.1089, lng: 121.8062, query: '瑞芳車站' },
-      { name: '金瓜石報時山海景棧道', lat: 25.1165, lng: 121.8596, query: '報時山步道' },
-      { name: '金瓜石祈堂老街彩虹階梯', lat: 25.1120, lng: 121.8560, query: '祈堂老街' },
-      { name: '九份老街（阿柑姨芋圓）', lat: 25.1099, lng: 121.8452, query: '九份老街' },
-      { name: '基隆轉運站', lat: 25.1318, lng: 121.7393, query: '基隆轉運站' },
-      { name: '野柳地質公園（女王頭）', lat: 25.2061, lng: 121.6904, query: '野柳地質公園' },
-      { name: '金山老街（金包里廟口鴨肉）', lat: 25.2217, lng: 121.6378, query: '金山老街' },
-      { name: '金山中山溫泉公園（免費泡腳池）', lat: 25.2215, lng: 121.6397, query: '中山溫泉公園' },
-      { name: '金山舊金山總督溫泉', lat: 25.2252, lng: 121.6441, query: '舊金山總督溫泉' },
-      { name: '金山沐舍溫泉渡假酒店', lat: 25.2227, lng: 121.6473, query: '沐舍溫泉渡假酒店' },
-      { name: '台北大同「拾光行旅」民宿', lat: 25.0630, lng: 121.5130, query: '台北市大同區重慶北路三段' },
+      { name: '金瓜石報時山棧道', lat: 25.1165, lng: 121.8596, query: '報時山步道' },
+      { name: '金瓜石祈堂老街', lat: 25.1120, lng: 121.8560, query: '祈堂老街' },
+      { name: '九份老街', lat: 25.1099, lng: 121.8452, query: '九份老街' },
+      { name: '基隆車站', lat: 25.1318, lng: 121.7393, query: '基隆車站' },
+      { name: '野柳地質公園', lat: 25.2061, lng: 121.6904, query: '野柳地質公園' },
+      { name: '金山老街', lat: 25.2217, lng: 121.6378, query: '金山老街' },
+      { name: '台北大同 拾光行旅', lat: 25.0630, lng: 121.5130, query: '台北市大同區重慶北路三段拾光行旅' },
       { name: '延三觀光夜市', lat: 25.0600, lng: 121.5135, query: '延三觀光夜市' },
       { name: '大稻埕碼頭貨櫃市集', lat: 25.0565, lng: 121.5075, query: '大稻埕碼頭' },
-      { name: '捷運劍潭站（紅 5 搭車點）', lat: 25.0849, lng: 121.5250, query: '捷運劍潭站' },
-      { name: '陽明山小油坑地熱噴氣孔', lat: 25.1764, lng: 121.5447, query: '陽明山小油坑' },
-      { name: '陽明山冷水坑泡腳池', lat: 25.1661, lng: 121.5625, query: '冷水坑溫泉泡腳池' },
-      { name: '陽明山中國麗緻大飯店', lat: 25.1388, lng: 121.5492, query: '陽明山中國麗緻大飯店' },
-      { name: '行義路溫泉區皇池／川湯', lat: 25.1228, lng: 121.5276, query: '皇池溫泉御膳館' },
-      { name: '大稻埕（慈聖宮美食）', lat: 25.0592, lng: 121.5115, query: '大稻埕慈聖宮' },
-      { name: '加福奇士蛋糕專門店（台式伴手禮起酥蛋糕）', lat: 25.0558, lng: 121.5118, query: '加福奇士蛋糕專門店' },
-      { name: '大稻埕迪化街散步', lat: 25.0550, lng: 121.5100, query: '迪化街' },
+      { name: '陽明山擎天崗', lat: 25.1672, lng: 121.5742, query: '陽明山擎天崗' },
+      { name: '陽明山冷水坑', lat: 25.1661, lng: 121.5625, query: '冷水坑溫泉泡腳池' },
+      { name: '陽明山小油坑', lat: 25.1764, lng: 121.5447, query: '小油坑遊憩區' },
       { name: '台北車站', lat: 25.0478, lng: 121.5170, query: '台北車站' }
     ];
 
@@ -5820,12 +6678,12 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
           });
       });
 
-      // Jinshan split-point subtle callout
-      const jinshanPt = projection([LOC_MAP.get('jinshan').lng, LOC_MAP.get('jinshan').lat]);
+      // Subtle callout for Keelung luggage hub
+      const keelungPt = projection([LOC_MAP.get('keelung').lng, LOC_MAP.get('keelung').lat]);
       mapLayers.callout.selectAll('*').remove();
-      const splitLabel = '金山：南下進入台北市區';
+      const splitLabel = '基隆：Day 2 寄行李';
       const calloutG = mapLayers.callout.append('g')
-        .attr('transform', `translate(${jinshanPt[0]}, ${jinshanPt[1] - 32})`);
+        .attr('transform', `translate(${keelungPt[0]}, ${keelungPt[1] - 28})`);
 
       calloutG.append('rect')
         .attr('x', -62)
@@ -6092,7 +6950,54 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       }
     });
 
+    function toggleScheduleCard(cardEl, event) {
+      if (event && event.target && event.target.closest('a, button, .slot-detail')) {
+        return;
+      }
+      if (!cardEl) return;
+      const isOpen = cardEl.classList.toggle('is-open');
+      cardEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const label = cardEl.querySelector('.expand-label');
+      if (label) label.textContent = isOpen ? '收合' : '詳細';
+    }
+
+    function handleScheduleCardKey(cardEl, event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        if (event.target && event.target.closest('a, button')) return;
+        event.preventDefault();
+        toggleScheduleCard(cardEl, null);
+      }
+    }
+
+    function switchMapSubTab(subId) {
+      document.querySelectorAll('.map-subtab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mapSubtab === subId);
+      });
+      document.querySelectorAll('.map-subpane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+      const target = document.getElementById('map-sub-' + subId);
+      if (target) target.classList.add('active');
+      if (subId === 'nav') {
+        setTimeout(() => {
+          if (!mapSvg) {
+            whenReady('d3', initMap, 'map-zone');
+          } else {
+            updateViz();
+          }
+        }, 60);
+      }
+      if (window.lucide && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
     function switchTab(tabId) {
+      if (tabId === 'backups') {
+        switchTab('map');
+        switchMapSubTab('backups');
+        return;
+      }
       // Update nav buttons
       document.querySelectorAll('.tab-nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tabId;
